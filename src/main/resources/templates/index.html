@@ -53,152 +53,99 @@
 		
     </head>
     <body>
-		<section class="preloader">
-			<div class="spinner">
-				<span class="sk-inner-circle"></span>
+		<section class="py-0 sticky-navbar">
+	<div class="container-small">
+	  <div class="ecommerce-topbar">
+		<nav class="navbar navbar-expand-lg navbar-light px-0">
+		  <div class="row gx-0 gy-2 w-100 flex-between-center">
+			<div class="col-auto">
+			  <a class="text-decoration-none" href="index.html">
+				<div class="d-flex align-items-center">
+				  <img src="images/logo-expose.png" alt="phoenix" width="27" />
+				  <span class="navbar-brand logo-text ms-2">Expose Printing</span>
 				</div>
-		</section>
-		  
-		<main>
-	  		
-	  
-			<section class="slick-slideshow">   
-				<div class="slick-custom">
-					<img src="assets/img/GIGICOFFEEHOMEPAGE.jpg" class="img-fluid" alt="">
-	  					<div class="slick-bottom">
-							<div class="container">
-								<div class="row">
-									<div class="col-lg-6 col-10">
-										<h1 class="slick-title">Welcome to GAWK COFFEE</h1>
-	  									<p class="lead text-white mt-lg-3 mb-lg-5">Never feel thirsty again with our coffee</p>
-									</div>
-								</div>
-							</div>
+			  </a>
+			</div>
+			<div class="col-auto order-md-1">
+			  <ul class="navbar-nav navbar-nav-icons flex-row me-n2">
+				<!-- If not logged in -->
+				<!-- <li class="nav-item">
+				  <a href="login.html">
+					<button type="button" class="btn btn-outline-primary me-1 mb-1 rounded-5">Login</button>
+				  </a>
+				</li>
+				<li class="nav-item">
+				  <a href="register.html">
+					<button type="button" class="btn btn-secondary me-1 mb-1 rounded-5">Sign Up</button>
+				  </a>
+				</li>
+				<li class="nav-item">
+				  <a class="nav-link px-2 icon-indicator icon-indicator-primary" href="cart.html" role="button">
+					<span class="text-body-tertiary" data-feather="shopping-cart" style="height: 20px; width: 20px;"></span>
+					<span class="icon-indicator-number">3</span>
+				  </a>
+				</li> -->
+  
+				<!-- If logged in -->
+				<!-- UNCOMMENT THIS SECTION TO USE STATIC LOGGED-IN VERSION INSTEAD -->
+				
+				<li class="nav-item">
+				  <a class="nav-link px-2 icon-indicator icon-indicator-primary" href="cart.html" role="button">
+					<span class="text-body-tertiary" data-feather="shopping-cart" style="height: 20px; width: 20px;"></span>
+					<span class="icon-indicator-number">3</span>
+				  </a>
+				</li>
+				<li class="nav-item dropdown">
+				  <a class="nav-link px-2" id="navbarDropdownUser" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">
+					<span class="text-body-tertiary" data-feather="user" style="height: 20px; width: 20px;"></span>
+				  </a>
+				  <div class="dropdown-menu dropdown-menu-end navbar-dropdown-caret py-0 dropdown-profile shadow border mt-2" aria-labelledby="navbarDropdownUser">
+					<div class="card position-relative border-0">
+					  <div class="card-body p-0">
+						<div class="text-center pt-4 pb-3">
+						  <div class="avatar avatar-xl">
+							<img class="rounded-circle" src="images/man.png" alt="profile" />
+						  </div>
+						  <h6 class="mt-2 text-body-emphasis">John Doe</h6>
 						</div>
-				</div>
-	  
-				<div class="slick-custom">
-					<img src="assets/img/WALLPAPER2.jpeg" class="img-fluid" alt="">
-	  				<div class="slick-bottom">
-						<div class="container">
-							<div class="row">
-								<div class="col-lg-6 col-10">
-									<h1 class="slick-title">Began your day with Gawk Coffee</h1>
-	  								<p class="lead text-white mt-lg-3 mb-lg-5">Always be refreshed and energized with our coffee</p>
-	  								<a href="menu.php" class="btn custom-btn">Haul our menu NOW</a>
-								</div>
-							</div>
+						<div class="mb-3 mx-3">
+						  <input readonly disabled class="form-control form-control-sm" type="text" placeholder="john@example.com" />
 						</div>
-					</div>
-				</div>
-	  
-				<div class="slick-custom">
-					<img src="assets/img/WALLPAPER3.jpg" class="img-fluid" alt="">	  
-					<div class="slick-bottom">
-						<div class="container">
-							<div class="row">
-								<div class="col-lg-6 col-10">
-									<h1 class="slick-title">Sip, relax, and enjoy - the best coffee experience in town</h1> 
-									<p class="lead text-white mt-lg-3 mb-lg-5">Taste the cold and tasty ice coffee from our shop to cool your throat</p>
-									<a href="login.php" class="btn custom-btn">Login now and get yours</a>
-								</div>
-							</div>
+					  </div>
+					  <div class="overflow-auto scrollbar" style="height: 10rem;">
+						<ul class="nav d-flex flex-column mb-2 pb-1">
+						  <li class="nav-item"><a class="nav-link px-3" href="profile.html"><span class="me-2 text-body" data-feather="user"></span>Profile</a></li>
+						  <li class="nav-item"><a class="nav-link px-3" href="profile.html"><span class="me-2 text-body" data-feather="pie-chart"></span>Order History</a></li>
+						  <li class="nav-item"><a class="nav-link px-3" href="cart.html"><span class="me-2 text-body" data-feather="shopping-cart"></span>Cart</a></li>
+						  <li class="nav-item"><a class="nav-link px-3" href="profile.html"><span class="me-2 text-body" data-feather="shopping-bag"></span>Wishlist</a></li>
+						</ul>
+					  </div>
+					  <div class="card-footer p-0 border-top border-translucent">
+						<div class="px-3 mb-3 mt-3">
+						  <a class="btn btn-phoenix-secondary d-flex flex-center w-100" href="login.html">
+							<span class="me-2" data-feather="log-out"></span>Sign out
+						  </a>
 						</div>
+					  </div>
 					</div>
-				</div>
-			</section>
-
-			<section class="about section-padding">
-				<div class="container">
-					<div class="row">
-        				<div class="col-lg-6">
-          					<div class="left-image wow fadeInLeft" data-wow-duration="1s" data-wow-delay="0.5s">
-            					<img src="assets/img/WALLPAPER4.webp" alt="">
-          					</div>
-        				</div>
-        				<div class="col-lg-6 align-self-center wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.5s">
-          					<div class="section-heading">
-            					<h6>About Us</h6>
-            					<h2>Best <em>coffee</em> in Machang</h2>
-          					</div>
-          					<div class="row">
-            					<div class="col-lg-4 col-sm-4">
-              						<div class="about-item">
-                						<h4>10,000+</h4>
-                						<h6>coffee sold</h6>
-              						</div>
-            					</div>
-            					<div class="col-lg-4 col-sm-4">
-              						<div class="about-item">
-                						<h4>5,000+</h4>
-                						<h6>happy customer</h6>
-              						</div>
-            					</div>
-            					<div class="col-lg-4 col-sm-4">
-              						<div class="about-item">
-                						<h4>120+</h4>
-                						<h6>reward</h6>
-              						</div>
-            					</div>
-          					</div>
-          					<p>Sip into something extraordinary at Buttercream Coffee, where flavor and comfort meet in every cup. Our warm and welcoming atmosphere is the perfect place to relax, unwind, and enjoy the finest coffee around.</p>
-          					<div class="main-green-button"><a href="menu.php">Discover Gawk Coffee Menu</a></div>
-        				</div>
-      				</div>	  
-				</div>
-			</section>
-
-			<section class="featured-product">
-			<div style="width: 100%; float: left; background-image: url(ourcoffee.jpg); height: auto; padding-bottom: 100px;background-attachment: fixed;" class="layout_padding">
-         <div class="container">
-            <div class="row">
-               <div class="col-sm-12">
-					<br>
-					<div class="wow bounceIn" data-wow-duration="1s" data-wow-delay="0.2s">
-                  		<h1 class="services_taital ">OUR COFFEE</h1>
-					</div>
-               </div>
-            </div>
-            <div class="services_section_2">
-               <div class="row">
-                  <div class="col-lg-4 col-sm-12 col-md-4">
-                     <div class="box_main active wow bounceInUp" data-wow-duration="1s" data-wow-delay="0.3s">
-                        <div class="house_icon">
-                           <img src="coffeicedlogo.png" class="image_1">
-                           <img src="coffeicedlogo.png" class="image_2">
-                        </div>
-                        <h3 class="decorate_text">Colombia</h3>
-                        <h5 class="tation_text">&#x2022; Medium Roast</h5>
-                        <h5 class="tation_text">&#x2022; Velvety mouthfeel of citrus characters with hint of nutty.</h5>     
-                     </div>
-                  </div>
-                  <div class="col-lg-4 col-sm-12 col-md-4">
-                     <div class="box_main wow bounceInUp" data-wow-duration="1s" data-wow-delay="0.4s">
-                        <div class="house_icon">
-                           <img src="coffeicedlogo.png" class="image_1">
-                           <img src="coffeicedlogo.png" class="image_2">
-                        </div>
-                        <h3 class="decorate_text">20 Coffee Flavors</h3>
-                        <h5 class="tation_text">&#x2022; Outstanding coffee flavors</h5>
-                        <h5 class="tation_text">&#x2022; Starting from signature, non coffee latte, and frappe.</h5>
-                     </div>
-                  </div>
-                  <div class="col-lg-4 col-sm-12 col-md-4">
-                     <div class="box_main wow bounceInUp" data-wow-duration="1s" data-wow-delay="0.5s">
-                        <div class="house_icon">
-                           <img src="coffeicedlogo.png" class="image_1">
-                           <img src="coffeicedlogo.png" class="image_2">
-                        </div>
-                        <h3 class="decorate_text">Party on your mouth</h3>
-                        <h5 class="tation_text">&#x2022; Tasty crossaint and croffle to be serve together with our coffee. </h5>
-                        <h5 class="tation_text">&#x2022; Comfort food  </h5>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-			</section>
+				  </div>
+				</li>
+				
+			  </ul>
+			</div>
+			<div class="col-12 col-md-6">
+			  <div class="search-box ecommerce-search-box w-100">
+				<form class="position-relative">
+				  <input class="form-control search-input search form-control-sm" type="search" placeholder="Search" aria-label="Search" />
+				  <span class="fas fa-search search-box-icon"></span>
+				</form>
+			  </div>
+			</div>
+		  </div>
+		</nav>
+	  </div>
+	</div>
+  </section>
 		
 		
 		<script src="js/script.js"></script>
