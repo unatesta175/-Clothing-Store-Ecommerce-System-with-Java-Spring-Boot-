@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expose Printing |  Admin </title>
+
+<link rel="apple-touch-icon" sizes="180x180"
+	href="images/logo-expose.png">
+<link rel="icon" type="image/png" sizes="32x32"
+	href="images/logo-expose.png">
+<link rel="icon" type="image/png" sizes="16x16"
+	href="images/logo-expose.png">
+<link rel="shortcut icon" type="image/x-icon"
+	href="images/logo-expose.png">
+<link rel="manifest"
+	href="images/logo-expose.png">
+<meta name="msapplication-TileImage"
+	content="images/logo-expose.png">
+<meta name="theme-color" content="#ffffff">
+
+<!-- head  -->
+
+<!-- Google Font: Source Sans Pro -->
+<link rel="stylesheet"
+	href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+
+  <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+  <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+<!-- Ionicons -->
+<link rel="stylesheet"
+	href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+<!-- Tempusdominus Bootstrap 4 -->
+<link rel="stylesheet"
+	href="plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+<!-- iCheck -->
+<link rel="stylesheet"
+	href="plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+<!-- JQVMap -->
+<link rel="stylesheet" href="plugins/jqvmap/jqvmap.min.css">
+<!-- Theme style -->
+<link rel="stylesheet" href="dist/css/adminlte.min.css">
+<!-- overlayScrollbars -->
+<link rel="stylesheet"
+	href="plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+<!-- Daterange picker -->
+<link rel="stylesheet"
+	href="plugins/daterangepicker/daterangepicker.css">
+<!-- summernote -->
+<link rel="stylesheet" href="plugins/summernote/summernote-bs4.min.css">
+</head>
+<body class="hold-transition register-page">
+
+
+	<div class="register-box">
+		<div class="card card-outline card-warning"
+			style="border-radius: 12px;">
+
+			<div class="card-header text-center">
+				<img src="dist/img/logo-expose.png" alt="expose Logo"
+					class="brand-image img-circle w-25 h-100">
+
+			</div>
+
+			<div class="card-body text-center">
+				<span class="text-center">
+					<p class=" h1">
+						<b>Expose</b>Print
+					</p>
+				</span>
+				<p class="login-box-msg">Register a new employee</p>
+
+				<form action="login.html"
+					method="POST">
+
+				
+
+					<input name="action" value="create" hidden>
+
+
+					<div class="input-group mb-3">
+						<input type="text" name="name" class="form-control"
+							placeholder="Enter full name" style="border-radius: 30px;">
+
+					</div>
+					<div class="input-group mb-3">
+						<input name="email" type="email" class="form-control"
+							placeholder="Enter email address" style="border-radius: 30px;">
+
+					</div>
+					<div class="input-group mb-3">
+						<input name="password" type="password" class="form-control"
+							placeholder="Enter password" style="border-radius: 30px;">
+
+					</div>
+
+					<div class="input-group mb-3">
+						<input name="phone" type="text" class="form-control"
+							placeholder="Enter Phone" style="border-radius: 30px;">
+
+					</div>
+
+					<div class="input-group mb-3">
+
+						<select class="form-control" name="role"
+							style="border-radius: 30px;">
+							<option value="">Choose role</option>
+							<option value="Admin">Admin</option>
+							<option value="Employee">Employee</option>
+						</select>
+					</div>
+
+
+
+					<div class="input-group mb-3">
+						<select class="form-control" name="admin_id"
+							style="border-radius: 30px;">
+							<option value="" disabled selected>Choose manager for
+								this employee</option>
+							<option value="">None</option>
+
+						
+								<option value="">
+									Muhammad Ilyas Bin Amran
+								</option>
+								<option value="">
+									Khairul Ackerman
+								</option>
+								<option value="">
+									Izzul Syahmi
+								</option>
+								<option value="">
+									Mashitah Balqis
+								</option>
+						
+						</select>
+					</div>
+
+
+
+					<div class="row">
+						<div class="col-8"></div>
+						<!-- /.col -->
+						<div class="col-4">
+							<input type="submit" class="btn btn-primary btn-block"
+								style="border-radius: 30px;" value="Register">
+						</div>
+						<!-- /.col -->
+					</div>
+				</form>
+
+
+
+				<a href="login.html" class="text-center">I already have a
+					membership</a>
+			</div>
+			<!-- /.form-box -->
+		</div>
+		<!-- /.card -->
+	</div>
+	
+</body>
+</html>
