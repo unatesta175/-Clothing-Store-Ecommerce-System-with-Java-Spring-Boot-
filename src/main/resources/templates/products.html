@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- HEAD -->
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Expose Printing</title>
+  
+	<!-- Favicons -->
+	<link rel="apple-touch-icon" sizes="180x180" href="images/logo-expose.png" />
+	<link rel="icon" type="image/png" sizes="32x32" href="images/logo-expose.png" />
+	<link rel="icon" type="image/png" sizes="16x16" href="images/logo-expose.png" />
+	<link rel="shortcut icon" type="image/x-icon" href="images/logo-expose.png" />
+	<link rel="manifest" href="images/logo-expose.png" />
+	<meta name="msapplication-TileImage" content="images/logo-expose.png" />
+	<meta name="theme-color" content="#ffffff" />
+  
+	<!-- Scripts -->
+	<script src="vendors/imagesloaded/imagesloaded.pkgd.min.js"></script>
+	<script src="vendors/simplebar/simplebar.min.js"></script>
+	<script src="assets/js/config.js"></script>
+  
+	<!-- Stylesheets -->
+	<link rel="stylesheet" href="css/styles.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com/" />
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+	<link
+	  href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap"
+	  rel="stylesheet"
+	/>
+	<link href="vendors/simplebar/simplebar.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="https://polyfill.io/v3/polyfill.min.js?features=window.scroll" />
+  
+	<!-- Theme Styles -->
+	<link href="assets/css/theme-rtl.min.css" type="text/css" rel="stylesheet" id="style-rtl" />
+	<link href="assets/css/theme.min.css" type="text/css" rel="stylesheet" id="style-default" />
+	<link href="assets/css/user-rtl.min.css" type="text/css" rel="stylesheet" id="user-style-rtl" />
+	<link href="assets/css/user.min.css" type="text/css" rel="stylesheet" id="user-style-default" />
+  
+	<script>
+	  var phoenixIsRTL = window.config?.config?.phoenixIsRTL;
+	  if (phoenixIsRTL) {
+		document.getElementById('style-default').disabled = true;
+		document.getElementById('user-style-default').disabled = true;
+		document.querySelector('html').setAttribute('dir', 'rtl');
+	  } else {
+		document.getElementById('style-rtl').disabled = true;
+		document.getElementById('user-style-rtl').disabled = true;
+	  }
+	</script>
+  
+	<link href="vendors/swiper/swiper-bundle.min.css" rel="stylesheet" />
+  </head>
+   <!-- HEAD -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- CONTENT -->
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	 <!-- NAVBAR -->
+    <!-- Static Topbar Section -->
+<section class="py-0 sticky-navbar">
+	<div class="container-small">
+	  <div class="ecommerce-topbar">
+		<nav class="navbar navbar-expand-lg navbar-light px-0">
+		  <div class="row gx-0 gy-2 w-100 flex-between-center">
+			<div class="col-auto">
+			  <a class="text-decoration-none" href="index.html">
+				<div class="d-flex align-items-center">
+				  <img src="images/logo-expose.png" alt="phoenix" width="27" />
+				  <span class="navbar-brand logo-text ms-2">Expose Printing</span>
+				</div>
+			  </a>
+			</div>
+			<div class="col-auto order-md-1">
+			  <ul class="navbar-nav navbar-nav-icons flex-row me-n2">
+				<!-- If not logged in -->
+				<!-- <li class="nav-item">
+				  <a href="login.html">
+					<button type="button" class="btn btn-outline-primary me-1 mb-1 rounded-5">Login</button>
+				  </a>
+				</li>
+				<li class="nav-item">
+				  <a href="register.html">
+					<button type="button" class="btn btn-secondary me-1 mb-1 rounded-5">Sign Up</button>
+				  </a>
+				</li>
+				<li class="nav-item">
+				  <a class="nav-link px-2 icon-indicator icon-indicator-primary" href="cart.html" role="button">
+					<span class="text-body-tertiary" data-feather="shopping-cart" style="height: 20px; width: 20px;"></span>
+					<span class="icon-indicator-number">3</span>
+				  </a>
+				</li> -->
+  
+				<!-- If logged in -->
+				<!-- UNCOMMENT THIS SECTION TO USE STATIC LOGGED-IN VERSION INSTEAD -->
+				
+				<li class="nav-item">
+				  <a class="nav-link px-2 icon-indicator icon-indicator-primary" href="cart.html" role="button">
+					<span class="text-body-tertiary" data-feather="shopping-cart" style="height: 20px; width: 20px;"></span>
+					<span class="icon-indicator-number">3</span>
+				  </a>
+				</li>
+				<li class="nav-item dropdown">
+				  <a class="nav-link px-2" id="navbarDropdownUser" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">
+					<span class="text-body-tertiary" data-feather="user" style="height: 20px; width: 20px;"></span>
+				  </a>
+				  <div class="dropdown-menu dropdown-menu-end navbar-dropdown-caret py-0 dropdown-profile shadow border mt-2" aria-labelledby="navbarDropdownUser">
+					<div class="card position-relative border-0">
+					  <div class="card-body p-0">
+						<div class="text-center pt-4 pb-3">
+						  <div class="avatar avatar-xl">
+							<img class="rounded-circle" src="images/man.png" alt="profile" />
+						  </div>
+						  <h6 class="mt-2 text-body-emphasis">Muhammad Ilyas Amran</h6>
+						</div>
+						<div class="mb-3 mx-3">
+						  <input readonly disabled class="form-control form-control-sm" type="text" placeholder="muhammadilyasamran@gmail.com" />
+						</div>
+					  </div>
+					  <div class="overflow-auto scrollbar" style="height: 10rem;">
+						<ul class="nav d-flex flex-column mb-2 pb-1">
+						  <li class="nav-item"><a class="nav-link px-3" href="profile.html"><span class="me-2 text-body" data-feather="user"></span>Profile</a></li>
+						  <li class="nav-item"><a class="nav-link px-3" href="profile.html"><span class="me-2 text-body" data-feather="pie-chart"></span>Order History</a></li>
+						  <li class="nav-item"><a class="nav-link px-3" href="cart.html"><span class="me-2 text-body" data-feather="shopping-cart"></span>Cart</a></li>
+						
+						</ul>
+					  </div>
+					  <div class="card-footer p-0 border-top border-translucent">
+						<div class="px-3 mb-3 mt-3">
+						  <a class="btn btn-phoenix-secondary d-flex flex-center w-100" href="login.html">
+							<span class="me-2" data-feather="log-out"></span>Sign out
+						  </a>
+						</div>
+					  </div>
+					</div>
+				  </div>
+				</li>
+				
+			  </ul>
+			</div>
+			<div class="col-12 col-md-6">
+			  <div class="search-box ecommerce-search-box w-100">
+				<form class="position-relative">
+				  <input class="form-control search-input search form-control-sm" type="search" placeholder="Search" aria-label="Search" />
+				  <span class="fas fa-search search-box-icon"></span>
+				</form>
+			  </div>
+			</div>
+		  </div>
+		</nav>
+	  </div>
+	</div>
+  </section>
+  
+  <!-- Static Navbar Section -->
+  <nav class="ecommerce-navbar navbar-expand navbar-light bg-body-emphasis justify-content-between">
+	<div class="container-small d-flex flex-between-center">
+	  <div class="dropdown">
+		<button class="btn text-body ps-0 pe-5 text-nowrap dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown">
+		  <span class="fas fa-bars me-2"></span>Category
+		</button>
+		<div class="dropdown-menu border border-translucent py-0 category-dropdown-menu">
+		  <div class="card border-0 scrollbar" style="max-height: 657px;">
+			<div class="card-body p-6 pb-3">
+			  <div class="row gx-7 gy-5 mb-5">
+				<div class="col-12 col-sm-6 col-md-4">
+				  <div class="d-flex align-items-center mb-3">
+					<span class="text-primary me-2" data-feather="pocket" style="stroke-width: 3;"></span>
+				  </div>
+				  <div class="ms-n2">
+					<a class="text-body-emphasis d-block mb-1 text-decoration-none bg-body-highlight-hover px-2 py-1 rounded-2" href="#">Jersey</a>
+					<a class="text-body-emphasis d-block mb-1 text-decoration-none bg-body-highlight-hover px-2 py-1 rounded-2" href="#">Varsity</a>
+					<a class="text-body-emphasis d-block mb-1 text-decoration-none bg-body-highlight-hover px-2 py-1 rounded-2" href="#">Cap</a>
+				  </div>
+				</div>
+			  </div>
+			</div>
+		  </div>
+		</div>
+	  </div>
+  
+	    <ul class="navbar-nav justify-content-end align-items-center">
+	<ul class="navbar-nav justify-content-end align-items-center">
+		<li class="nav-item"><a class="nav-link ps-0 active" href="index.html">Home</a></li>
+		<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+	
+		<li class="nav-item"><a class="nav-link" href="profile.html">Order History</a></li>
+	
+		
+	  </ul>
+	</div>
+  </nav>
+  <!-- NAVBAR -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	     <!-- ============================================-->
+      <!-- <section> begin ============================-->
+      <section class="pt-5 pb-9">
+        <div class="product-filter-container"><button class="btn btn-sm btn-phoenix-secondary text-body-tertiary mb-5 d-lg-none" data-phoenix-toggle="offcanvas" data-phoenix-target="#productFilterColumn"> <span class="fa-solid fa-filter me-2"></span>Filter</button>
+          <div class="row">
+            <div class="col-lg-3 col-xxl-2 ps-2 ps-xxl-3">
+              <div class="product-filter-offcanvas bg-body scrollbar phoenix-offcanvas phoenix-offcanvas-fixed" id="productFilterColumn">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h3 class="mb-0">Filters</h3><button class="btn d-lg-none p-0" data-phoenix-dismiss="offcanvas"><span class="uil uil-times fs-8"></span></button>
+                </div><a class="btn px-0 d-block collapse-indicator" data-bs-toggle="collapse" href="#collapseAvailability" role="button" aria-expanded="true" aria-controls="collapseAvailability">
+                  <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="fs-8 text-body-highlight">Availability</div><span class="fa-solid fa-angle-down toggle-icon text-body-quaternary"></span>
+                  </div>
+                </a>
+                <div class="collapse show" id="collapseAvailability">
+                  <div class="mb-2">
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="inStockInput" type="checkbox" name="color" checked><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="inStockInput">In stock</label></div>
+
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="outOfStockInput" type="checkbox" name="color"><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="outOfStockInput">Out of stock</label></div>
+                  </div>
+                </div><a class="btn px-0 d-block collapse-indicator" data-bs-toggle="collapse" href="#collapseColorFamily" role="button" aria-expanded="true" aria-controls="collapseColorFamily">
+                  <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="fs-8 text-body-highlight">Color</div><span class="fa-solid fa-angle-down toggle-icon text-body-quaternary"></span>
+                  </div>
+                </a>
+                <div class="collapse show" id="collapseColorFamily">
+                  <div class="mb-2">
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="flexCheckBlack" type="checkbox" name="color" checked><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="flexCheckBlack">Black</label></div>
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="flexCheckBlue" type="checkbox" name="color"><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="flexCheckBlue">Blue</label></div>
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="flexCheckRed" type="checkbox" name="color"><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="flexCheckRed">Red</label></div>
+                  </div>
+                </div><a class="btn px-0 d-block collapse-indicator" data-bs-toggle="collapse" href="#collapseBrands" role="button" aria-expanded="true" aria-controls="collapseBrands">
+                  <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="fs-8 text-body-highlight">Brands</div><span class="fa-solid fa-angle-down toggle-icon text-body-quaternary"></span>
+                  </div>
+                </a>
+                <div class="collapse show" id="collapseBrands">
+                  <div class="mb-2">
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="flexCheckBlackberry" type="checkbox" name="brands" checked><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="flexCheckBlackberry">Adidas
+                      </label></div>
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="flexCheckApple" type="checkbox" name="brands"><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="flexCheckApple">Nike
+                      </label></div>
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="flexCheckNokia" type="checkbox" name="brands"><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="flexCheckNokia">Hard Cafe
+                      </label></div>
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="flexCheckSony" type="checkbox" name="brands"><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="flexCheckSony">Calvin Klein
+                      </label></div>
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="flexCheckLG" type="checkbox" name="brands"><label class="form-check-label d-block lh-sm fs-8 text-body mb-0 fw-normal" for="flexCheckLG">Suave
+                      </label></div>
+                  </div>
+                </div><a class="btn px-0 d-block collapse-indicator" data-bs-toggle="collapse" href="#collapsePriceRange" role="button" aria-expanded="true" aria-controls="collapsePriceRange">
+                  <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="fs-8 text-body-highlight">Price range</div><span class="fa-solid fa-angle-down toggle-icon text-body-quaternary"></span>
+                  </div>
+                </a>
+                <div class="collapse show" id="collapsePriceRange">
+                  <div class="d-flex justify-content-between mb-3">
+                    <div class="input-group me-2"><input class="form-control" type="text" aria-label="First name" placeholder="Min"><input class="form-control" type="text" aria-label="Last name" placeholder="Max"></div><button class="btn btn-phoenix-primary px-3" type="button">Go</button>
+                  </div>
+                </div><a class="btn px-0 y-4 d-block collapse-indicator" data-bs-toggle="collapse" href="#collapseRating" role="button" aria-expanded="true" aria-controls="collapseRating">
+                  <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="fs-8 text-body-highlight">Rating</div><span class="fa-solid fa-angle-down toggle-icon text-body-quaternary"></span>
+                  </div>
+                </a>
+                <div class="collapse show" id="collapseRating">
+                  <div class="d-flex align-items-center mb-1"><input class="form-check-input me-3" id="flexRadio1" type="radio" name="flexRadio"><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span></div>
+                  <div class="d-flex align-items-center mb-1"><input class="form-check-input me-3" id="flexRadio2" type="radio" name="flexRadio"><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span>
+                    <p class="ms-1 mb-0">&amp; above</p>
+                  </div>
+                  <div class="d-flex align-items-center mb-1"><input class="form-check-input me-3" id="flexRadio3" type="radio" name="flexRadio"><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span>
+                    <p class="ms-1 mb-0">&amp; above </p>
+                  </div>
+                  <div class="d-flex align-items-center mb-1"><input class="form-check-input me-3" id="flexRadio4" type="radio" name="flexRadio"><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span>
+                    <p class="ms-1 mb-0">&amp; above</p>
+                  </div>
+                  <div class="d-flex align-items-center mb-3"><input class="form-check-input me-3" id="flexRadio5" type="radio" name="flexRadio"><span class="fa fa-star text-warning fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span><span class="fa-regular fa-star text-warning-light fs-9 me-1"></span>
+                    <p class="ms-1 mb-0">&amp; above </p>
+                  </div>
+                </div>
+              <a class="btn px-0 d-block collapse-indicator" data-bs-toggle="collapse" href="#collapseDelivery" role="button" aria-expanded="true" aria-controls="collapseDelivery">
+                  <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="fs-8 text-body-highlight">Delivery</div><span class="fa-solid fa-angle-down toggle-icon text-body-quaternary"></span>
+                  </div>
+                </a>
+                <div class="collapse show" id="collapseDelivery">
+                  <div class="mb-2">
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="freeShippingInput" type="checkbox" name="delivery" checked><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="freeShippingInput">Free Shipping</label></div>
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="oneDayShippingInput" type="checkbox" name="delivery"><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="oneDayShippingInput">One-day Shipping</label></div>
+                    <div class="form-check mb-0"><input class="form-check-input mt-0" id="codInput" type="checkbox" name="delivery"><label class="form-check-label d-block lh-sm fs-8 text-body fw-normal mb-0" for="codInput">Cash on Delivery</label></div>
+                  </div>
+                </div>
+              </div>
+              <div class="phoenix-offcanvas-backdrop d-lg-none" data-phoenix-backdrop></div>
+            </div>
+            <div class="col-lg-9 col-xxl-10">
+              <div class="row gx-3 gy-6 mb-8">
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class="bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/jersey-1.png" alt="" /></div><a class="stretched-link" href="product.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">FC Barcelona Home Jersey 2023/24 (Player Version)</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(67 people rated)</span></p>
+                        </div>
+                        <div>
+                          
+                          <div class="d-flex align-items-center mb-1">
+                            <p class="me-2 text-body text-decoration-line-through mb-0">RM125.00</p>
+                            <h3 class="text-body-emphasis mb-0">RM89.00</h3>
+                          </div>
+                          <p class="text-body-tertiary fw-semibold fs-9 lh-1 mb-0">2 colors</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class="bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/jersey-2.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">FC Barcelona Away Jersey 2023/24 (Player Version)</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(74 people rated)</span></p>
+                        </div>
+                        <div>
+                          <div class="d-flex align-items-center mb-1">
+                            <p class="me-2 text-body text-decoration-line-through mb-0">RM101.99</p>
+                            <h3 class="text-body-emphasis mb-0">RM88.50</h3>
+                          </div>
+                         
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class=" bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/jersey-3.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">Nike Liverpool Home Jersey 2023/24 (Player Version)</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(33 people rated)</span></p>
+                        </div>
+                        <div>
+                          <p class="fs-9 text-body-highlight fw-bold mb-2">Stock limited</p>
+                          <div class="d-flex align-items-center mb-1">
+                            <p class="me-2 text-body text-decoration-line-through mb-0">RM134.99</p>
+                            <h3 class="text-body-emphasis mb-0">RM104.99</h3>
+                          </div>
+                         
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class=" bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/jersey-4.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">Adidas Manchester United Pre-Match Jersey 2023/24</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(97 people rated)</span></p>
+                        </div>
+                        <div>
+         
+                          <div class="d-flex align-items-center mb-1">
+                            <p class="me-2 text-body text-decoration-line-through mb-0">RM98.00</p>
+                            <h3 class="text-body-emphasis mb-0">RM65.00</h3>
+                          </div>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class=" bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/jersey-5.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">Nike Chelsea Home Jersey 2023/24 (Stadium Version)</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(134 people rated)</span></p>
+                        </div>
+                        <div>
+                         
+                          <div class="d-flex align-items-center mb-1">
+                            <p class="me-2 text-body text-decoration-line-through mb-0">RM89.00</p>
+                            <h3 class="text-body-emphasis mb-0">RM75.00</h3>
+                          </div>
+                      
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class=" bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/jersey-6.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">Nike Chelsea Away Jersey 2023/24 (Stadium Version)</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(59 people rated)</span></p>
+                        </div>
+                        <div>
+                          <h3 class="text-body-emphasis">RM86.00</h3>
+                        
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class="bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/v-1.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">New York Mets MLB Varsity Jacket</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(13 people rated)</span></p>
+                        </div>
+                        <div>
+                          <h3 class="text-body-emphasis">RM237.00</h3>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class=" bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/v-2.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">New York Yankees MLB Varsity Jacket </h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(64 people rated)</span></p>
+                        </div>
+                        <div>
+                          <h3 class="text-body-emphasis">RM299.00</h3>
+                         
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class="bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Remove from wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/v-3.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">New York Yankees Baseball Cap (Black Edition) </h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(32 people rated)</span></p>
+                        </div>
+                        <div>
+                          <h3 class="text-body-emphasis">RM347.00</h3>
+                        
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class="bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/c-1.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">Floral Print Snapback Cap</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(39 people rated)</span></p>
+                        </div>
+                        <div>
+                          <h3 class="text-body-emphasis">RM59.00</h3>
+                     
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class="bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/c-2.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">Quiksilver Snapback Cap - Classic Logo</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(6 people rated)</span></p>
+                        </div>
+                        <div>
+                          <h3 class="text-body-emphasis">RM89.00</h3>
+                        
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-xxl-2">
+                  <div class="product-card-container h-100">
+                    <div class="position-relative text-decoration-none product-card h-100">
+                      <div class="d-flex flex-column justify-content-between h-100">
+                        <div>
+                          <div class="bg-body-emphasis rounded-4  border border-1 border-translucent rounded-3 position-relative mb-3"><button class="btn rounded-circle p-0 d-flex flex-center btn-wish z-2 d-toggle-container btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to wishlist"><span class="fas fa-heart d-block-hover"></span><span class="far fa-heart d-none-hover"></span></button><img class="img-fluid" src="images/c-3.png" alt="" /></div><a class="stretched-link" href="product-details.html">
+                            <h6 class="mb-2 lh-sm line-clamp-3 product-name">Divide & Conquer Snapback Cap</h6>
+                          </a>
+                          <p class="fs-9"><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="fa fa-star text-warning"></span><span class="text-body-quaternary fw-semibold ms-1">(8 people rated)</span></p>
+                        </div>
+                        <div>
+                          <h3 class="text-body-emphasis">RM78.00</h3>
+                         
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+               
+              <div class="d-flex justify-content-end">
+                <nav aria-label="Page navigation example">
+                  <ul class="pagination mb-0">
+                    <li class="page-item">
+                      <a class="page-link" href="#">
+                        <span class="fas fa-chevron-left"> </span>
+                      </a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">3</a>
+                    </li>
+                    <li class="page-item active" aria-current="page">
+                      <a class="page-link" href="#">4</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">5</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#"> <span class="fas fa-chevron-right"></span></a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div><!-- end of .container-->
+      </section><!-- <section> close ============================-->
+      <!-- ============================================-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+    
+<section class="bg-body-highlight dark__bg-gray-1100 py-9">
+	<div class="container-small">
+		<div class="row justify-content-between gy-4">
+			<div class="col-12 col-lg-4">
+				<div class="d-flex align-items-center mb-3">
+					<img src="images/logo-expose.png" alt="phoenix" width="27" />
+					<p class="logo-text ms-2">EXPOSE PRINTING</p>
+				</div>
+				<p class="text-body-tertiary mb-1 fw-semibold lh-sm fs-9">
+					Custom Jerseys, Caps & Varsity Jackets - Designed for You, Printed
+					by Us. High-quality apparel tailored to match your style and
+					passion. Elevate your look with our exclusive prints!</p>
+			</div>
+			<div class="col-6 col-md-auto">
+				<h5 class="fw-bolder mb-3">Visit Us</h5>
+				<div class="d-flex flex-column">
+					<a class="text-body-tertiary fw-semibold fs-9 mb-1"
+						href="index.html">Home</a> <a
+						class="text-body-tertiary fw-semibold fs-9 mb-1" href="login.html">Sign
+						In</a> <a class="text-body-tertiary fw-semibold fs-9 mb-1"
+						href="register.html">Sign Up</a> <a
+						class="text-body-tertiary fw-semibold fs-9 mb-1" href="products.html">Products</a>
+					<a class="text-body-tertiary fw-semibold fs-9 mb-1" href="profile.html">Profile</a>
+					
+				</div>
+			</div>
+			<div class="col-6 col-md-auto">
+				<h5 class="fw-bolder mb-3">Quick Links</h5>
+				<div class="d-flex flex-column">
+					<a class="text-body-tertiary fw-semibold fs-9 mb-1"
+						href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x31cc4c118980e0e3:0x9fda70bc6b87e680?source=g.page.share"
+						target="_blank" rel="noopener noreferrer"> <i
+						class="fas fa-map-marker-alt"></i> A-1, 07, Jalan SS 6 / 5a, <br />
+						Dataran Glomac, 47301 Petaling Jaya,<br /> Selangor
+					</a>
+				</div>
+			</div>
+			<div class="col-6 col-md-auto">
+				<h5 class="fw-bolder mb-3">Contact Us</h5>
+				<div class="d-flex flex-column">
+
+
+					<a class="mb-1 fw-semibold fs-9 d-flex underline" href="tel:+60173788108"
+						><i class="fa fa-phone me-2 fs-8"></i><span
+						class="text-body-secondary">+60 17-378 8108</span> </a> <a
+						class="mb-1 fw-semibold fs-9 d-flex" href="#!" target="_blank"><span
+						class="fab fa-facebook-square text-primary me-2 fs-8"></span><span
+						class="text-body-secondary">Facebook</span></a> <a
+						class="mb-1 fw-semibold fs-9 d-flex" href="#!" target="_blank"><span
+						class="fab fa-twitter-square text-info me-2 fs-8"></span><span
+						class="text-body-secondary">Twitter</span></a> <a
+						class="mb-1 fw-semibold fs-9 d-flex"
+						href="https://api.whatsapp.com/send?phone=60123469084"
+						target="_blank"><span
+						class="fab fa-whatsapp-square text-success me-2 fs-8"></span><span
+						class="text-body-secondary">Whatsapp</span></a>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<!-- end of .container-->
+</section>
+
+<footer class="footer position-relative">
+	<div class="row g-0 justify-content-between align-items-center h-100">
+		<div class="col-12 col-sm-auto text-center">
+			<p class="mb-0 mt-2 mt-sm-0 text-body">
+				Expose Printing<span class="d-none d-sm-inline-block"></span><span
+					class="d-none d-sm-inline-block mx-1">|</span><br class="d-sm-none" />2024
+				&copy;<a class="mx-1">All rights reserved.</a>
+			</p>
+		</div>
+		<div class="col-12 col-sm-auto text-center">
+			<p class="mb-0 text-body-tertiary text-opacity-85">v1.0</p>
+		</div>
+	</div>
+</footer>
+
+
+
+<!-- ===============================================-->
+<!--    JavaScripts-->
+<!-- ===============================================-->
+<script src="js/script.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="vendors/popper/popper.min.js"></script>
+<script
+	src="vendors/bootstrap/bootstrap.min.js"></script>
+<script
+	src="vendors/anchorjs/anchor.min.js"></script>
+<script src="vendors/is/is.min.js"></script>
+<script
+	src="vendors/fontawesome/all.min.js"></script>
+<script src="vendors/lodash/lodash.min.js"></script>
+<script
+	src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+<script src="vendors/list.js/list.min.js"></script>
+<script
+	src="vendors/feather-icons/feather.min.js"></script>
+<script src="vendors/dayjs/dayjs.min.js"></script>
+<script
+	src="vendors/swiper/swiper-bundle.min.js"></script>
+<script
+	src="vendors/dropzone/dropzone.min.js"></script>
+<script src="vendors/rater-js/index.js"></script>
+<script
+	src="vendors/glightbox/glightbox.min.js">
+	
+</script>
+<script src="assets/js/phoenix.js"></script>
+
+<!-- FOOTER -->
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
