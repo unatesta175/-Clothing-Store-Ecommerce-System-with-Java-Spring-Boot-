@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+
+
+
+
+<!-- HEAD -->
+<head>
+	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Expose Printing</title>
+  
+	<!-- Favicons -->
+	<link rel="apple-touch-icon" sizes="180x180" href="images/logo-expose.png" />
+	<link rel="icon" type="image/png" sizes="32x32" href="images/logo-expose.png" />
+	<link rel="icon" type="image/png" sizes="16x16" href="images/logo-expose.png" />
+	<link rel="shortcut icon" type="image/x-icon" href="images/logo-expose.png" />
+	<link rel="manifest" href="images/logo-expose.png" />
+	<meta name="msapplication-TileImage" content="images/logo-expose.png" />
+	<meta name="theme-color" content="#ffffff" />
+  
+	<!-- Scripts -->
+	<script src="vendors/imagesloaded/imagesloaded.pkgd.min.js"></script>
+	<script src="vendors/simplebar/simplebar.min.js"></script>
+	<script src="assets/js/config.js"></script>
+  
+	<!-- Stylesheets -->
+	<link rel="stylesheet" href="css/styles.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com/" />
+	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+	<link
+	  href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap"
+	  rel="stylesheet"
+	/>
+	<link href="vendors/simplebar/simplebar.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="https://polyfill.io/v3/polyfill.min.js?features=window.scroll" />
+  
+	<!-- Theme Styles -->
+	<link href="assets/css/theme-rtl.min.css" type="text/css" rel="stylesheet" id="style-rtl" />
+	<link href="assets/css/theme.min.css" type="text/css" rel="stylesheet" id="style-default" />
+	<link href="assets/css/user-rtl.min.css" type="text/css" rel="stylesheet" id="user-style-rtl" />
+	<link href="assets/css/user.min.css" type="text/css" rel="stylesheet" id="user-style-default" />
+  
+	<script>
+	  var phoenixIsRTL = window.config?.config?.phoenixIsRTL;
+	  if (phoenixIsRTL) {
+		document.getElementById('style-default').disabled = true;
+		document.getElementById('user-style-default').disabled = true;
+		document.querySelector('html').setAttribute('dir', 'rtl');
+	  } else {
+		document.getElementById('style-rtl').disabled = true;
+		document.getElementById('user-style-rtl').disabled = true;
+	  }
+	</script>
+  
+	<link href="vendors/swiper/swiper-bundle.min.css" rel="stylesheet" />
+  </head>
+   <!-- HEAD -->
+
+
+
+
+
+
+
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+	 <!-- NAVBAR -->
+    <!-- Static Topbar Section -->
+<section class="py-0 sticky-navbar">
+	<div class="container-small">
+	  <div class="ecommerce-topbar">
+		<nav class="navbar navbar-expand-lg navbar-light px-0">
+		  <div class="row gx-0 gy-2 w-100 flex-between-center">
+			<div class="col-auto">
+			  <a class="text-decoration-none" href="index.html">
+				<div class="d-flex align-items-center">
+				  <img src="images/logo-expose.png" alt="phoenix" width="27" />
+				  <span class="navbar-brand logo-text ms-2">Expose Printing</span>
+				</div>
+			  </a>
+			</div>
+			<div class="col-auto order-md-1">
+			  <ul class="navbar-nav navbar-nav-icons flex-row me-n2">
+				<!-- If not logged in -->
+				<!-- <li class="nav-item">
+				  <a href="login.html">
+					<button type="button" class="btn btn-outline-primary me-1 mb-1 rounded-5">Login</button>
+				  </a>
+				</li>
+				<li class="nav-item">
+				  <a href="register.html">
+					<button type="button" class="btn btn-secondary me-1 mb-1 rounded-5">Sign Up</button>
+				  </a>
+				</li>
+				<li class="nav-item">
+				  <a class="nav-link px-2 icon-indicator icon-indicator-primary" href="cart.html" role="button">
+					<span class="text-body-tertiary" data-feather="shopping-cart" style="height: 20px; width: 20px;"></span>
+					<span class="icon-indicator-number">3</span>
+				  </a>
+				</li> -->
+  
+				<!-- If logged in -->
+				<!-- UNCOMMENT THIS SECTION TO USE STATIC LOGGED-IN VERSION INSTEAD -->
+				
+				<li class="nav-item">
+				  <a class="nav-link px-2 icon-indicator icon-indicator-primary" href="cart.html" role="button">
+					<span class="text-body-tertiary" data-feather="shopping-cart" style="height: 20px; width: 20px;"></span>
+					<span class="icon-indicator-number">3</span>
+				  </a>
+				</li>
+				<li class="nav-item dropdown">
+				  <a class="nav-link px-2" id="navbarDropdownUser" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">
+					<span class="text-body-tertiary" data-feather="user" style="height: 20px; width: 20px;"></span>
+				  </a>
+				  <div class="dropdown-menu dropdown-menu-end navbar-dropdown-caret py-0 dropdown-profile shadow border mt-2" aria-labelledby="navbarDropdownUser">
+					<div class="card position-relative border-0">
+					  <div class="card-body p-0">
+						<div class="text-center pt-4 pb-3">
+						  <div class="avatar avatar-xl">
+							<img class="rounded-circle" src="images/man.png" alt="profile" />
+						  </div>
+						  <h6 class="mt-2 text-body-emphasis">Muhammad Ilyas Amran</h6>
+						</div>
+						<div class="mb-3 mx-3">
+						  <input readonly disabled class="form-control form-control-sm" type="text" placeholder="muhammadilyasamran@gmail.com" />
+						</div>
+					  </div>
+					  <div class="overflow-auto scrollbar" style="height: 10rem;">
+						<ul class="nav d-flex flex-column mb-2 pb-1">
+	  <li class="nav-item"><a class="nav-link px-3" href="profile.html"><span class="me-2 text-body" data-feather="user"></span>Profile</a></li>
+						  <li class="nav-item"><a class="nav-link px-3" href="profile.html"><span class="me-2 text-body" data-feather="pie-chart"></span>Order History</a></li>
+						  <li class="nav-item"><a class="nav-link px-3" href="cart.html"><span class="me-2 text-body" data-feather="shopping-cart"></span>Cart</a></li>
+						</ul>
+					  </div>
+					  <div class="card-footer p-0 border-top border-translucent">
+						<div class="px-3 mb-3 mt-3">
+						  <a class="btn btn-phoenix-secondary d-flex flex-center w-100" href="login.html">
+							<span class="me-2" data-feather="log-out"></span>Sign out
+						  </a>
+						</div>
+					  </div>
+					</div>
+				  </div>
+				</li>
+									
+
+			  </ul>
+			</div>
+			<div class="col-12 col-md-6">
+			  <div class="search-box ecommerce-search-box w-100">
+				<form class="position-relative">
+				  <input class="form-control search-input search form-control-sm" type="search" placeholder="Search" aria-label="Search" />
+				  <span class="fas fa-search search-box-icon"></span>
+				</form>
+			  </div>
+			</div>
+		  </div>
+		</nav>
+	  </div>
+	</div>
+  </section>
+  
+  <!-- Static Navbar Section -->
+  <nav class="ecommerce-navbar navbar-expand navbar-light bg-body-emphasis justify-content-between">
+	<div class="container-small d-flex flex-between-center">
+	  <div class="dropdown">
+		<button class="btn text-body ps-0 pe-5 text-nowrap dropdown-toggle dropdown-caret-none" data-bs-toggle="dropdown">
+		  <span class="fas fa-bars me-2"></span>Category
+		</button>
+		<div class="dropdown-menu border border-translucent py-0 category-dropdown-menu">
+		  <div class="card border-0 scrollbar" style="max-height: 657px;">
+			<div class="card-body p-6 pb-3">
+			  <div class="row gx-7 gy-5 mb-5">
+				<div class="col-12 col-sm-6 col-md-4">
+				  <div class="d-flex align-items-center mb-3">
+					<span class="text-primary me-2" data-feather="pocket" style="stroke-width: 3;"></span>
+				  </div>
+				  <div class="ms-n2">
+					<a class="text-body-emphasis d-block mb-1 text-decoration-none bg-body-highlight-hover px-2 py-1 rounded-2" href="#">Jersey</a>
+					<a class="text-body-emphasis d-block mb-1 text-decoration-none bg-body-highlight-hover px-2 py-1 rounded-2" href="#">Varsity</a>
+					<a class="text-body-emphasis d-block mb-1 text-decoration-none bg-body-highlight-hover px-2 py-1 rounded-2" href="#">Cap</a>
+				  </div>
+				</div>
+			  </div>
+			</div>
+		  </div>
+		</div>
+	  </div>
+  
+	    <ul class="navbar-nav justify-content-end align-items-center">
+	<ul class="navbar-nav justify-content-end align-items-center">
+		<li class="nav-item"><a class="nav-link ps-0 active" href="index.html">Home</a></li>
+		<li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+	
+		<li class="nav-item"><a class="nav-link" href="profile.html">Order History</a></li>
+	
+		
+	  </ul>
+	</div>
+  </nav>
+  <!-- NAVBAR -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<div class="container">
+
+		<div class="section">
+
+			<section class="pt-5 pb-9">
+				<div class="container">
+
+					<nav class="mb-2" aria-label="breadcrumb">
+						<ol class="breadcrumb mb-0">
+							<li class="breadcrumb-item"><a href="index.html">Home</a></li>
+							<li class="breadcrumb-item active" aria-current="page">Profile</li>
+						</ol>
+					</nav>
+
+					<div
+						class="row align-items-center justify-content-between g-3 mb-4">
+						<div class="col-auto">
+							<h2 class="mb-0">Profile</h2>
+						</div>
+
+					</div>
+
+
+					<div class="row g-3 mb-6">
+						<div class="col-12 col-lg-8">
+							<div class="card h-100">
+								<div class="card-body">
+									<div class="border-bottom border-dashed pb-4">
+										<div
+											class="row align-items-center g-3 g-sm-5 text-center text-sm-start">
+											<div class="col-12 col-sm-auto">
+												<input class="d-none" id="avatarFile" type="file" /><label
+													class="cursor-pointer avatar avatar-5xl" for="avatarFile"><img
+													class="rounded-circle" src="images/man.png" alt="" /></label>
+											</div>
+											<div class="col-12 col-sm-auto flex-1">
+												<h3>
+													Muhammad Ilyas Bin Amran
+												</h3>
+												<p class="text-body-secondary">
+													Joined
+													10 Months Ago
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="d-flex flex-between-center pt-4">
+										<div>
+											<h6 class="mb-2 text-body-secondary">Total Spent</h6>
+											<h4 class="fs-7 text-body-highlight mb-0">RM894</h4>
+										</div>
+										<div class="text-end">
+											<h6 class="mb-2 text-body-secondary">Last Order</h6>
+											<h4 class="fs-7 text-body-highlight mb-0">1 week ago</h4>
+										</div>
+										<div class="text-end">
+											<h6 class="mb-2 text-body-secondary">Total Orders</h6>
+											<h4 class="fs-7 text-body-highlight mb-0">97</h4>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="col-12 col-lg-4">
+							<div class="card h-100">
+								<div class="card-body">
+									<div class="border-bottom border-dashed">
+										<h4 class="mb-3">
+											Default Address
+											<button class="btn btn-link p-0" type="button">
+												<span class="fas fa-edit fs-9 ms-3 text-body-quaternary"></span>
+											</button>
+										</h4>
+									</div>
+									<div class="pt-4 mb-7 mb-lg-4 mb-xl-7">
+										<div class="row justify-content-between">
+											<div class="col-auto">
+												<h5 class="text-body-highlight">Address</h5>
+											</div>
+											<div class="col-auto">
+												<p class="text-body-secondary">
+													NO.108, Kg.Batu Hampar , Segamat , 85000 , Johor
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="border-top border-dashed pt-4">
+										<div class="row flex-between-center mb-2">
+											<div class="col-auto">
+												<h5 class="text-body-highlight mb-0">Email</h5>
+											</div>
+											<div class="col-auto">
+												<a class="lh-1" href="mailto:shatinon@jeemail.com">muhammadilyasamran@gmail.com</a>
+											</div>
+										</div>
+										<div class="row flex-between-center">
+											<div class="col-auto">
+												<h5 class="text-body-highlight mb-0">Phone</h5>
+											</div>
+											<div class="col-auto">
+												<a href="tel:+1234567890">01111047614</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="row g-3 mb-6">
+						<div class="col-12">
+							<div class="card h-100">
+								<div class="card-body">
+									<div class="my-5">
+										<div class="scrollbar">
+											<ul class="nav nav-underline fs-9 flex-nowrap mb-3 pb-1"
+												id="myTab" role="tablist">
+												<li class="nav-item me-3"><a
+													class="nav-link text-nowrap active" id="personal-info-tab"
+													data-bs-toggle="tab" href="#tab-personal-info" role="tab"
+													aria-controls="tab-personal-info" aria-selected="true"><span
+														class="fas fa-user me-2"></span>Personal info</a></li>
+												<li class="nav-item me-3 "><a
+													class="nav-link text-nowrap" id="change-password-tab"
+													data-bs-toggle="tab" href="#tab-change-password" role="tab"
+													aria-controls="tab-change-password" aria-selected="true"><span
+														class="fas fa-lock me-2"></span>Change password</a></li>
+												<li class="nav-item me-3"><a
+													class="nav-link text-nowrap" id="orders-tab"
+													data-bs-toggle="tab" href="#tab-orders" role="tab"
+													aria-controls="tab-orders" aria-selected="true"><span
+														class="fas fa-shopping-cart me-2"></span>Orders <span
+														class="text-body-tertiary fw-normal"> (35)</span></a></li>
+												
+
+
+											</ul>
+										</div>
+										<div class="tab-content" id="profileTabContent">
+											<div class="tab-pane fade show active" id="tab-personal-info"
+												role="tabpanel" aria-labelledby="personal-info-tab">
+
+												<form action="profile.html" method="post">
+													<!-- Display error message if exists -->
+													
+													<div class="row g-3 mb-5">
+
+														<div class="col-12 col-lg-6">
+
+															 <label
+																class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+																for="fullName">Full name</label><input name="name"
+																class="form-control" id="fullName" type="text"
+																placeholder="Full name"
+																value="Muhammad Ilyas Bin Amran" />
+
+														</div>
+														<div class="col-12 col-lg-6">
+															<label
+																class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+																for="email">Email</label><input name="email"
+																class="form-control" id="email" type="text"
+																placeholder="Email"
+																value="muhammadilyasamran@gmail.com" readonly disabled />
+														</div>
+														<div class="col-12 col-lg-6">
+															<label
+																class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+																for="text">Address</label><input name="address"
+																class="form-control" id="address" type="text"
+																placeholder="Address"
+																value="No. 108 , Kg. Batu Hampar , Segamat , Johor , 85000 , Malaysia" />
+														</div>
+
+														<div class="col-12 col-lg-6">
+															<label
+																class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+																for="phone">Phone</label><input name="phone"
+																class="form-control" id="phone" type="text"
+																placeholder="+1234567890"
+																value="01111047614" />
+														</div>
+
+													</div>
+													<div class="text-end">
+														<button type="submit" class="btn btn-primary px-7">Save
+															changes</button>
+
+													</div>
+												</form>
+											</div>
+											<div class="tab-pane fade " id="tab-change-password"
+												role="tabpanel" aria-labelledby="tab-change-password">
+												<form action="profile.html" method="POST">
+													
+													<div class="row g-3 mb-5">
+
+														<div class="col-12 col-lg-4">
+															<label
+																class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+																for="oldPassword">Old Password</label><input
+																name="oldPassword" class="form-control" id="oldPassword"
+																type="password" placeholder="Old Password" />
+														</div>
+														<div class="col-12 col-lg-4">
+															<label
+																class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+																for="newPassword">New Password</label><input
+																name="newPassword" class="form-control" id="newPassword"
+																type="password" placeholder="New Password" />
+														</div>
+														<div class="col-12 col-lg-4">
+															<label
+																class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+																for="confirmPassword">Confirm Password</label><input
+																name="confirmPassword" class="form-control"
+																id="confirmPassword" type="password"
+																placeholder="Confirm Password" />
+														</div>
+													</div>
+													<div class="text-end">
+														<button class="btn btn-primary px-7">Save changes</button>
+													</div>
+												</form>
+											</div>
+											<div class="tab-pane fade " id="tab-orders" role="tabpanel"
+												aria-labelledby="orders-tab">
+												<div class="border-top border-bottom border-translucent"
+													id="profileOrdersTable"
+													data-list='{"valueNames":["order","status","date","total"],"page":6,"pagination":true}'>
+													<div class="table-responsive scrollbar">
+														<table class="table fs-9 mb-0">
+															<thead>
+																<tr>
+																	<th
+																		class="sort white-space-nowrap align-middle pe-3 ps-0"
+																		scope="col" data-sort="order"
+																		style="width: 15%; min-width: 140px">ORDER</th>
+																	<th class="sort align-middle pe-3" scope="col"
+																		data-sort="status"
+																		style="width: 15%; min-width: 180px">STATUS</th>
+																	
+																	<th class="sort align-middle pe-0 text-end" scope="col"
+																		data-sort="date" style="width: 15%; min-width: 160px">DATE</th>
+																	<th class="sort align-middle text-end" scope="col"
+																		data-sort="total" style="width: 15%; min-width: 160px">TOTAL</th>
+																	<th class="align-middle pe-0 text-end" scope="col"
+																		style="width: 15%;"></th>
+																</tr>
+															</thead>
+															<tbody class="list" id="profile-order-table-body">
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-primary" href="#!">#2453</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-success"><span
+																			class="badge-label">Shipped</span><span class="ms-1"
+																			data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Dec
+																		12, 12:56 PM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-highlight">RM87</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="order-details.html">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-primary" href="#!">#2452</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-info"><span
+																			class="badge-label">Ready to pickup</span><span
+																			class="ms-1" data-feather="info"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Dec
+																		9, 2:28PM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-highlight">RM7264</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-primary" href="#!">#2451</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-warning"><span
+																			class="badge-label">Partially fulfilled</span><span
+																			class="ms-1" data-feather="clock"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Dec
+																		4, 12:56 PM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-highlight">RM375</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-primary" href="#!">#2450</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-secondary"><span
+																			class="badge-label">Canceled</span><span class="ms-1"
+																			data-feather="x"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Dec
+																		1, 4:07 AM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-highlight">RM657</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-primary" href="#!">#2449</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-success"><span
+																			class="badge-label">fulfilled</span><span
+																			class="ms-1" data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Nov
+																		28, 7:28 PM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-highlight">RM9562</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-primary" href="#!">#2448</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-danger"><span
+																			class="badge-label">Unfulfilled</span><span
+																			class="ms-1" data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Nov
+																		24, 10:16 AM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-highlight">RM256</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-body-tertiary text-opacity-85 pointers-events-none text-decoration-none"
+																		href="#!">#2447</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-secondary"><span
+																			class="badge-label">Cancelled</span><span
+																			class="ms-1" data-feather="x"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Nov
+																		10, 12:00 PM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-tertiary text-opacity-85">RM898</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-primary" href="#!">#2446</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-success"><span
+																			class="badge-label">shipped</span><span class="ms-1"
+																			data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Nov
+																		12, 12:20 PM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-highlight">RM4116</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td
+																		class="order align-middle white-space-nowrap py-2 ps-0"><a
+																		class="fw-semibold text-body-tertiary text-opacity-85 pointers-events-none text-decoration-none"
+																		href="#!">#2445</a></td>
+																	<td
+																		class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-success"><span
+																			class="badge-label">fulfilled</span><span
+																			class="ms-1" data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	
+																	<td
+																		class="total align-middle text-body-tertiary text-end py-2">Oct
+																		19, 1:20 PM</td>
+																	<td
+																		class="date align-middle fw-semibold text-end py-2 text-body-tertiary text-opacity-85">RM4116</td>
+																	<td
+																		class="align-middle text-end white-space-nowrap pe-0 action py-2">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
+													<div
+														class="row align-items-center justify-content-between py-2 pe-0 fs-9">
+														<div class="col-auto d-flex">
+															<p
+																class="mb-0 d-none d-sm-block me-3 fw-semibold text-body"
+																data-list-info="data-list-info"></p>
+															<a class="fw-semibold" href="#!" data-list-view="*">View
+																all<span class="fas fa-angle-right ms-1"
+																data-fa-transform="down-1"></span>
+															</a><a class="fw-semibold d-none" href="#!"
+																data-list-view="less">View Less<span
+																class="fas fa-angle-right ms-1"
+																data-fa-transform="down-1"></span>
+															</a>
+														</div>
+														<div class="col-auto d-flex">
+															<button class="page-link" data-list-pagination="prev">
+																<span class="fas fa-chevron-left"></span>
+															</button>
+															<ul class="mb-0 pagination"></ul>
+															<button class="page-link pe-0"
+																data-list-pagination="next">
+																<span class="fas fa-chevron-right"></span>
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane fade" id="tab-reviews" role="tabpanel"
+												aria-labelledby="reviews-tab">
+												<div class="border-y" id="profileRatingTable"
+													data-list='{"valueNames":["product","rating","review","status","date"],"page":6,"pagination":true}'>
+													<div class="table-responsive scrollbar">
+														<table class="table fs-9 mb-0">
+															<thead>
+																<tr>
+																	<th class="sort white-space-nowrap align-middle"
+																		scope="col" style="min-width: 220px;"
+																		data-sort="product">PRODUCT</th>
+																	<th class="sort align-middle" scope="col"
+																		data-sort="rating" style="max-width: 10%;">RATING</th>
+																	<th class="sort align-middle" scope="col"
+																		style="min-width: 480px" data-sort="review">REVIEW</th>
+																	<th class="sort align-middle" scope="col"
+																		style="max-width: 12%;" data-sort="status">STATUS</th>
+																	<th class="sort text-end align-middle" scope="col"
+																		style="max-width: 10%;" data-sort="date">DATE</th>
+																	<th class="sort text-end pe-0 align-middle" scope="col"
+																		style="width: 7%"></th>
+																</tr>
+															</thead>
+															<tbody class="list" id="profile-review-table-body">
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle product pe-3"><a
+																		class="fw-semibold line-clamp-1"
+																		href="product-details.html">Jersey 1</a></td>
+																	<td
+																		class="align-middle rating white-space-nowrap fs-10"><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa-regular fa-star text-warning-light"></span></td>
+																	<td class="align-middle review pe-7">
+																		<p
+																			class="fw-semibold text-body-highlight mb-0 line-clamp-2">This
+																			Fitbit is fantastic! I was trying to be in better
+																			shape and needed some motivation, so I decided to
+																			treat myself to a new Fitbit.</p>
+																	</td>
+																	<td class="align-middle status pe-9"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-success">Approaved<span
+																			class="ms-1" data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	<td
+																		class="align-middle text-end date white-space-nowrap">
+																		<p class="text-body-tertiary mb-0">Just now</p>
+																	</td>
+																	<td
+																		class="align-middle white-space-nowrap text-end pe-0">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle product pe-3"><a
+																		class="fw-semibold line-clamp-1"
+																		href="product-details.html">Jersey 2</a></td>
+																	<td
+																		class="align-middle rating white-space-nowrap fs-10"><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa-regular fa-star text-warning-light"></span></td>
+																	<td class="align-middle review pe-7">
+																		<p
+																			class="fw-semibold text-body-highlight mb-0 line-clamp-2">The
+																			order was delivered ahead of schedule. To give us
+																			additional time, you should leave the packaging
+																			sealed with plastic.</p>
+																	</td>
+																	<td class="align-middle status pe-9"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-warning">Pending<span
+																			class="ms-1" data-feather="clock"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	<td
+																		class="align-middle text-end date white-space-nowrap">
+																		<p class="text-body-tertiary mb-0">Dec 9, 2:28 PM</p>
+																	</td>
+																	<td
+																		class="align-middle white-space-nowrap text-end pe-0">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle product pe-3"><a
+																		class="fw-semibold line-clamp-1"
+																		href="product-details.html">Jersey 3</a></td>
+																	<td
+																		class="align-middle rating white-space-nowrap fs-10"><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star-half-alt star-icon text-warning"></span></td>
+																	<td class="align-middle review pe-7">
+																		<p
+																			class="fw-semibold text-body-highlight mb-0 line-clamp-2">It's
+																			a Mac, after all. Once you've gone Mac, there's no
+																			going back. My first Mac lasted over nine years, and
+																			this is my second.</p>
+																	</td>
+																	<td class="align-middle status pe-9"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-success">Approaved<span
+																			class="ms-1" data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	<td
+																		class="align-middle text-end date white-space-nowrap">
+																		<p class="text-body-tertiary mb-0">Dec 4, 12:56 PM</p>
+																	</td>
+																	<td
+																		class="align-middle white-space-nowrap text-end pe-0">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle product pe-3"><a
+																		class="fw-semibold line-clamp-1"
+																		href="product-details.html">Jersey 4</a></td>
+																	<td
+																		class="align-middle rating white-space-nowrap fs-10"><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa-regular fa-star text-warning-light"></span><span
+																		class="fa-regular fa-star text-warning-light"></span></td>
+																	<td class="align-middle review pe-7">
+																		<p
+																			class="fw-semibold text-body-highlight mb-0 line-clamp-2">Personally,
+																			I like the minimalist style, but I wouldn't choose it
+																			if I were searching for a computer that I would use
+																			frequently. It's not horrible in terms of speed and
+																			power</p>
+																	</td>
+																	<td class="align-middle status pe-9"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-success">Approaved<span
+																			class="ms-1" data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	<td
+																		class="align-middle text-end date white-space-nowrap">
+																		<p class="text-body-tertiary mb-0">Nov 28, 7:28 PM</p>
+																	</td>
+																	<td
+																		class="align-middle white-space-nowrap text-end pe-0">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle product pe-3"><a
+																		class="fw-semibold line-clamp-1"
+																		href="product-details.html">Jersey 5</a></td>
+																	<td
+																		class="align-middle rating white-space-nowrap fs-10"><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span></td>
+																	<td class="align-middle review pe-7">
+																		<p
+																			class="fw-semibold text-body-highlight mb-0 line-clamp-2">It
+																			performs exactly as expected. There are three of
+																			these in the family.</p>
+																	</td>
+																	<td class="align-middle status pe-9"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-secondary">Cancelled<span
+																			class="ms-1" data-feather="x"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	<td
+																		class="align-middle text-end date white-space-nowrap">
+																		<p class="text-body-tertiary mb-0">Nov 24, 10:16
+																			AM</p>
+																	</td>
+																	<td
+																		class="align-middle white-space-nowrap text-end pe-0">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle product pe-3"><a
+																		class="fw-semibold line-clamp-1"
+																		href="product-details.html">Jersey 6</a></td>
+																	<td
+																		class="align-middle rating white-space-nowrap fs-10"><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span></td>
+																	<td class="align-middle review pe-7">
+																		<p
+																			class="fw-semibold text-body-highlight mb-0 line-clamp-2">The
+																			controller is quite comfy for me. Despite its
+																			increased size, the controller still fits well in my
+																			hands.</p>
+																	</td>
+																	<td class="align-middle status pe-9"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-success">Approaved<span
+																			class="ms-1" data-feather="check"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	<td
+																		class="align-middle text-end date white-space-nowrap">
+																		<p class="text-body-tertiary mb-0">Just now</p>
+																	</td>
+																	<td
+																		class="align-middle white-space-nowrap text-end pe-0">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle product pe-3"><a
+																		class="fw-semibold line-clamp-1"
+																		href="product-details.html">Jersey 7</a></td>
+																	<td
+																		class="align-middle rating white-space-nowrap fs-10"><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa fa-star text-warning"></span><span
+																		class="fa-regular fa-star text-warning-light"></span></td>
+																	<td class="align-middle review pe-7">
+																		<p
+																			class="fw-semibold text-body-highlight mb-0 line-clamp-2">The
+																			response time and service I received when contacted
+																			the designers were Phenomenal!</p>
+																	</td>
+																	<td class="align-middle status pe-9"><span
+																		class="badge badge-phoenix fs-10 badge-phoenix-warning">Pending<span
+																			class="ms-1" data-feather="fas fa-stopwatch"
+																			style="height: 12.8px; width: 12.8px;"></span></span></td>
+																	<td
+																		class="align-middle text-end date white-space-nowrap">
+																		<p class="text-body-tertiary mb-0">Nov 07, 9:00 PM</p>
+																	</td>
+																	<td
+																		class="align-middle white-space-nowrap text-end pe-0">
+																		<div class="btn-reveal-trigger position-static">
+																			<button
+																				class="btn btn-sm dropdown-toggle dropdown-caret-none transition-none btn-reveal"
+																				type="button" data-bs-toggle="dropdown"
+																				data-boundary="window" aria-haspopup="true"
+																				aria-expanded="false" data-bs-reference="parent">
+																				<span class="fas fa-ellipsis-h fs-10"></span>
+																			</button>
+																			<div class="dropdown-menu dropdown-menu-end py-2">
+																				<a class="dropdown-item" href="#!">View</a><a
+																					class="dropdown-item" href="#!">Export</a>
+																				<div class="dropdown-divider"></div>
+																				<a class="dropdown-item text-danger" href="#!">Remove</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
+													<div
+														class="row align-items-center justify-content-between py-2 pe-0 fs-9">
+														<div class="col-auto d-flex">
+															<p
+																class="mb-0 d-none d-sm-block me-3 fw-semibold text-body"
+																data-list-info="data-list-info"></p>
+															<a class="fw-semibold" href="#!" data-list-view="*">View
+																all<span class="fas fa-angle-right ms-1"
+																data-fa-transform="down-1"></span>
+															</a><a class="fw-semibold d-none" href="#!"
+																data-list-view="less">View Less<span
+																class="fas fa-angle-right ms-1"
+																data-fa-transform="down-1"></span>
+															</a>
+														</div>
+														<div class="col-auto d-flex">
+															<button class="page-link" data-list-pagination="prev">
+																<span class="fas fa-chevron-left"></span>
+															</button>
+															<ul class="mb-0 pagination"></ul>
+															<button class="page-link pe-0"
+																data-list-pagination="next">
+																<span class="fas fa-chevron-right"></span>
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane fade" id="tab-wishlist" role="tabpanel"
+												aria-labelledby="wishlist-tab">
+												<div class="border-y border-translucent"
+													id="productWishlistTable"
+													data-list='{"valueNames":["products","color","size","price","quantity","total"],"page":5,"pagination":true}'>
+													<div class="table-responsive scrollbar">
+														<table class="table fs-9 mb-0">
+															<thead>
+																<tr>
+																	<th class="sort white-space-nowrap align-middle fs-10"
+																		scope="col" style="width: 7%;"></th>
+																	<th class="sort white-space-nowrap align-middle"
+																		scope="col" style="width: 30%; min-width: 250px;"
+																		data-sort="products">PRODUCTS</th>
+																	<th class="sort align-middle" scope="col"
+																		data-sort="color" style="width: 16%;">COLOR</th>
+																	<th class="sort align-middle" scope="col"
+																		data-sort="size" style="width: 10%;">SIZE</th>
+																	<th class="sort align-middle text-end" scope="col"
+																		data-sort="price" style="width: 10%;">PRICE</th>
+																	<th class="sort align-middle text-end pe-0" scope="col"
+																		style="width: 35%;"></th>
+																</tr>
+															</thead>
+															<tbody class="list" id="profile-wishlist-table-body">
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-1.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 1</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">Pure
+																		matte black</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">xxl</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM57</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-6.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 2</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">Black</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">xs</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM1,499</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-5.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 3</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">White</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">s</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM299</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-4.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 4</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">Space
+																		Gray</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">l</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM1,699</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-3.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 5</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">Ocean
+																		Blue</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">m</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM65</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-10.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 6</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">White</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">s</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM30</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-2.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 7</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">Black</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">xs</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM40</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-1.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 8</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">Black</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">xxl</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM130</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+																<tr
+																	class="hover-actions-trigger btn-reveal-trigger position-static">
+																	<td class="align-middle white-space-nowrap ps-0 py-0"><a
+																		class="border border-translucent rounded-2 d-inline-block"
+																		href="product-details.html"><img
+																			src="images/jersey-17.png" alt=""
+																			width="53" /></a></td>
+																	<td class="products align-middle pe-11"><a
+																		class="fw-semibold mb-0 line-clamp-1"
+																		href="product-details.html">Jersey 9</a></td>
+																	<td
+																		class="color align-middle white-space-nowrap fs-9 text-body">Space
+																		Gray</td>
+																	<td
+																		class="size align-middle white-space-nowrap text-body-tertiary fs-9 fw-semibold">xl</td>
+																	<td
+																		class="price align-middle text-body fs-9 fw-semibold text-end">RM99</td>
+																	<td
+																		class="total align-middle fw-bold text-body-highlight text-end text-nowrap pe-0"><button
+																			class="btn btn-sm text-body-quaternary text-body-tertiary-hover me-2">
+																			<span class="fas fa-trash"></span>
+																		</button>
+																		<button class="btn btn-primary fs-10">
+																			<span class="fas fa-shopping-cart me-1 fs-10"></span>Add
+																			to cart
+																		</button></td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
+													<div
+														class="row align-items-center justify-content-between py-2 pe-0 fs-9">
+														<div class="col-auto d-flex">
+															<p
+																class="mb-0 d-none d-sm-block me-3 fw-semibold text-body"
+																data-list-info="data-list-info"></p>
+															<a class="fw-semibold" href="#!" data-list-view="*">View
+																all<span class="fas fa-angle-right ms-1"
+																data-fa-transform="down-1"></span>
+															</a><a class="fw-semibold d-none" href="#!"
+																data-list-view="less">View Less<span
+																class="fas fa-angle-right ms-1"
+																data-fa-transform="down-1"></span>
+															</a>
+														</div>
+														<div class="col-auto d-flex">
+															<button class="page-link" data-list-pagination="prev">
+																<span class="fas fa-chevron-left"></span>
+															</button>
+															<ul class="mb-0 pagination"></ul>
+															<button class="page-link pe-0"
+																data-list-pagination="next">
+																<span class="fas fa-chevron-right"></span>
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- end of .container-->
+			</section>
+
+		</div>
+	</div>
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+    
+<section class="bg-body-highlight dark__bg-gray-1100 py-9">
+	<div class="container-small">
+		<div class="row justify-content-between gy-4">
+			<div class="col-12 col-lg-4">
+				<div class="d-flex align-items-center mb-3">
+					<img src="images/logo-expose.png" alt="phoenix" width="27" />
+					<p class="logo-text ms-2">EXPOSE PRINTING</p>
+				</div>
+				<p class="text-body-tertiary mb-1 fw-semibold lh-sm fs-9">
+					Custom Jerseys, Caps & Varsity Jackets - Designed for You, Printed
+					by Us. High-quality apparel tailored to match your style and
+					passion. Elevate your look with our exclusive prints!</p>
+			</div>
+			<div class="col-6 col-md-auto">
+				<h5 class="fw-bolder mb-3">Visit Us</h5>
+				<div class="d-flex flex-column">
+					<a class="text-body-tertiary fw-semibold fs-9 mb-1"
+						href="index.html">Home</a> <a
+						class="text-body-tertiary fw-semibold fs-9 mb-1" href="login.html">Sign
+						In</a> <a class="text-body-tertiary fw-semibold fs-9 mb-1"
+						href="register.html">Sign Up</a> <a
+						class="text-body-tertiary fw-semibold fs-9 mb-1" href="products.html">Products</a>
+					<a class="text-body-tertiary fw-semibold fs-9 mb-1" href="profile.html">Profile</a>
+					
+				</div>
+			</div>
+			<div class="col-6 col-md-auto">
+				<h5 class="fw-bolder mb-3">Quick Links</h5>
+				<div class="d-flex flex-column">
+					<a class="text-body-tertiary fw-semibold fs-9 mb-1"
+						href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x31cc4c118980e0e3:0x9fda70bc6b87e680?source=g.page.share"
+						target="_blank" rel="noopener noreferrer"> <i
+						class="fas fa-map-marker-alt"></i> A-1, 07, Jalan SS 6 / 5a, <br />
+						Dataran Glomac, 47301 Petaling Jaya,<br /> Selangor
+					</a>
+				</div>
+			</div>
+			<div class="col-6 col-md-auto">
+				<h5 class="fw-bolder mb-3">Contact Us</h5>
+				<div class="d-flex flex-column">
+
+
+					<a class="mb-1 fw-semibold fs-9 d-flex underline" href="tel:+60173788108"
+						><i class="fa fa-phone me-2 fs-8"></i><span
+						class="text-body-secondary">+60 17-378 8108</span> </a> <a
+						class="mb-1 fw-semibold fs-9 d-flex" href="#!" target="_blank"><span
+						class="fab fa-facebook-square text-primary me-2 fs-8"></span><span
+						class="text-body-secondary">Facebook</span></a> <a
+						class="mb-1 fw-semibold fs-9 d-flex" href="#!" target="_blank"><span
+						class="fab fa-twitter-square text-info me-2 fs-8"></span><span
+						class="text-body-secondary">Twitter</span></a> <a
+						class="mb-1 fw-semibold fs-9 d-flex"
+						href="https://api.whatsapp.com/send?phone=60123469084"
+						target="_blank"><span
+						class="fab fa-whatsapp-square text-success me-2 fs-8"></span><span
+						class="text-body-secondary">Whatsapp</span></a>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<!-- end of .container-->
+</section>
+
+<footer class="footer position-relative">
+	<div class="row g-0 justify-content-between align-items-center h-100">
+		<div class="col-12 col-sm-auto text-center">
+			<p class="mb-0 mt-2 mt-sm-0 text-body">
+				Expose Printing<span class="d-none d-sm-inline-block"></span><span
+					class="d-none d-sm-inline-block mx-1">|</span><br class="d-sm-none" />2024
+				&copy;<a class="mx-1">All rights reserved.</a>
+			</p>
+		</div>
+		<div class="col-12 col-sm-auto text-center">
+			<p class="mb-0 text-body-tertiary text-opacity-85">v1.0</p>
+		</div>
+	</div>
+</footer>
+
+
+
+<!-- ===============================================-->
+<!--    JavaScripts-->
+<!-- ===============================================-->
+<script src="js/script.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="vendors/popper/popper.min.js"></script>
+<script
+	src="vendors/bootstrap/bootstrap.min.js"></script>
+<script
+	src="vendors/anchorjs/anchor.min.js"></script>
+<script src="vendors/is/is.min.js"></script>
+<script
+	src="vendors/fontawesome/all.min.js"></script>
+<script src="vendors/lodash/lodash.min.js"></script>
+<script
+	src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+<script src="vendors/list.js/list.min.js"></script>
+<script
+	src="vendors/feather-icons/feather.min.js"></script>
+<script src="vendors/dayjs/dayjs.min.js"></script>
+<script
+	src="vendors/swiper/swiper-bundle.min.js"></script>
+<script
+	src="vendors/dropzone/dropzone.min.js"></script>
+<script src="vendors/rater-js/index.js"></script>
+<script
+	src="vendors/glightbox/glightbox.min.js">
+	
+</script>
+<script src="assets/js/phoenix.js"></script>
+
+<!-- FOOTER -->
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
