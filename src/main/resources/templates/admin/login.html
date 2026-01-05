@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments/head :: head}"></head>
+<body class="hold-transition login-page">
+<div class="login-box">
+	<!-- /.login-logo -->
+	<div class="card card-outline card-warning" style="border-radius: 12px;">
+		<div class="card-header text-center">
+			<img src="/admin/dist/img/logo-expose.png" alt="expose Logo" class="brand-image img-circle w-25 h-100">
+		</div>
+		<div class="card-body">
+                <span class="text-center">
+                    <p class="h1">
+                        <b>Expose</b>Print
+                    </p>
+                </span>
+
+			<p class="login-box-msg">Sign in to access admin dashboard</p>
+
+			<form th:action="@{/admin/login}" method="post">
+				<div class="input-group mb-3">
+					<input name="email" type="email" class="form-control" placeholder="Email" style="border-radius: 30px;">
+					<div class="input-group-append"></div>
+				</div>
+				<div class="input-group mb-3">
+					<input name="password" type="password" class="form-control" placeholder="Password" style="border-radius: 30px;">
+					<div class="input-group-append"></div>
+				</div>
+				<div class="row">
+					<div class="col-8">
+						<!--<div class="icheck-primary">
+							<input type="checkbox" id="remember">
+							<label for="remember">Remember Me</label>
+						</div>-->
+					</div>
+					<!-- /.col -->
+					<div class="col-4 ">
+						<input type="submit" class="btn btn-primary btn-block" style="border-radius: 30px;" value="Sign In">
+					</div>
+					<!-- /.col -->
+				</div>
+			</form>
+
+			<!-- /.social-auth-links -->
+
+			<!--<p class="mb-1">
+				<a href="forgot-password.html">I forgot my password</a>
+			</p>-->
+			<!--<p class="mb-0">
+				<a th:href="@{/admin/register}" class="text-center">Register a new employee</a>
+			</p>-->
+			<p class="mb-0">
+				<span class="fs-9 fw-bold"><a th:href="@{/}">Go to Customer UI</a></span>
+			</p>
+
+
+		</div>
+		<!-- /.card-body -->
+	</div>
+	<!-- /.card -->
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div th:replace="~{admin/fragments/flash :: flash}"></div>
+<!-- You can add Thymeleaf fragments for common JS includes here -->
+</body>
+</html>

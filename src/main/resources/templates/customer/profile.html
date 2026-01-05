@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<div th:replace="~{customer/fragments/head :: head}"></div>
+	<meta charset="UTF-8">
+	<title>Expose Printing | Profile</title>
+</head>
+<body>
+<div th:replace="~{customer/fragments/navbar :: navbar}"></div>
+
+<div class="container">
+	<div class="section">
+		<section class="pt-5 pb-9">
+			<div class="container">
+				<nav class="mb-2" aria-label="breadcrumb">
+					<ol class="breadcrumb mb-0">
+						<li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+						<li class="breadcrumb-item active" aria-current="page">Profile</li>
+					</ol>
+				</nav>
+
+				<div class="row align-items-center justify-content-between g-3 mb-4">
+					<div class="col-auto">
+						<h2 class="mb-0">Profile</h2>
+					</div>
+					<div class="col-auto">
+						<a th:href="@{/change-password}" class="btn btn-secondary text-white">
+							<i class="fas fa-lock me-1"></i> Change Password
+						</a>
+					</div>
+				</div>
+
+				<form th:action="@{/profile}" method="POST" enctype="multipart/form-data">
+					<div class="row g-3 mb-6">
+						<div class="col-12 col-lg-8">
+							<div class="card h-100">
+								<div class="card-body">
+									<div class="border-bottom border-dashed pb-4">
+										<div class="row align-items-center g-3 g-sm-5 text-center text-sm-start">
+											<div class="col-12 col-sm-auto">
+												<input class="d-none" name="image" id="avatarFile" type="file" />
+												<label class="cursor-pointer avatar avatar-5xl" for="avatarFile">
+													<img class="rounded-circle"
+														 th:src="${customer.hasImage()} ? ${customer.image} : ${'/images/man.png'}"
+														 alt="" />
+												</label>
+											</div>
+
+											<input type="hidden" name="existingImage" th:value="${customer.image}">
+
+											<div class="col-12 col-sm-auto flex-1">
+												<h3 th:text="${customer.name}"></h3>
+												<p class="text-body-secondary" th:text="'Joined ' + ${customer.timeAgo()}"></p>
+											</div>
+										</div>
+									</div>
+									<div class="d-flex flex-between-center pt-4">
+										<div>
+											<h6 class="mb-2 text-body-secondary">Total Spent</h6>
+											<h4 class="fs-7 text-body-highlight mb-0">RM<span th:text="${#numbers.formatDecimal(totalSpent, 1, 2)}">94</span></h4>
+										</div>
+										<div class="text-end">
+											<h6 class="mb-2 text-body-secondary">Last Order</h6>
+											<h4 class="fs-7 text-body-highlight mb-0" th:text="${lastOrderTime}">1 week ago</h4>
+										</div>
+										<div class="text-end">
+											<h6 class="mb-2 text-body-secondary">Total Successful Orders</h6>
+											<h4 class="fs-7 text-body-highlight mb-0" th:text="${totalOrders}">97</h4>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-12 col-lg-4">
+							<div class="card h-100">
+								<div class="card-body">
+									<div class="border-bottom border-dashed">
+										<h4 class="mb-3">
+											Default Address
+											<button class="btn btn-link p-0" type="button">
+												<span class="fas fa-edit fs-9 ms-3 text-body-quaternary"></span>
+											</button>
+										</h4>
+									</div>
+									<div class="pt-4 mb-7 mb-lg-4 mb-xl-7">
+										<div class="row justify-content-between">
+											<div class="col-auto">
+												<h5 class="text-body-highlight">Address</h5>
+											</div>
+											<div class="col-auto">
+												<p class="text-body-secondary" th:text="${customer.address}"></p>
+											</div>
+										</div>
+									</div>
+									<div class="border-top border-dashed pt-4">
+										<div class="row flex-between-center mb-2">
+											<div class="col-auto">
+												<h5 class="text-body-highlight mb-0">Email</h5>
+											</div>
+											<div class="col-auto">
+												<a class="lh-1" th:href="'mailto:' + ${customer.email}" th:text="${customer.email}"></a>
+											</div>
+										</div>
+										<div class="row flex-between-center">
+											<div class="col-auto">
+												<h5 class="text-body-highlight mb-0">Phone</h5>
+											</div>
+											<div class="col-auto">
+												<a th:href="'tel:' + ${customer.phone}" th:text="${customer.phone}"></a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="row g-3 mb-6">
+						<div class="col-12">
+							<div class="card h-100">
+								<div class="card-body">
+									<div class="my-5">
+										<h4 class="mb-4">
+											<i class="fas fa-user me-2"></i>Personal Information
+										</h4>
+
+										<div class="row g-3 mb-5">
+											<input type="hidden" name="id" id="id" th:value="${customer.id}" />
+
+											<div class="col-12 col-lg-6">
+												<label class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+													   for="fullName">Full name</label>
+												<input name="name" class="form-control" id="fullName" type="text"
+													   placeholder="Full name" th:value="${customer.name}" />
+											</div>
+
+											<div class="col-12 col-lg-6">
+												<label class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+													   for="email">Email</label>
+												<input name="email" class="form-control" id="email" type="text"
+													   placeholder="Email" th:value="${customer.email}" readonly disabled />
+											</div>
+
+											<div class="col-12 col-lg-6">
+												<label class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+													   for="address">Address</label>
+												<input name="address" class="form-control" id="address" type="text"
+													   placeholder="Address" th:value="${customer.address}" />
+											</div>
+
+											<div class="col-12 col-lg-6">
+												<label class="form-label text-body-highlight fw-bold fs-9 ps-0 text-capitalize lh-sm"
+													   for="phone">Phone</label>
+												<input name="phone" class="form-control" id="phone" type="text"
+													   placeholder="+1234567890" th:value="${customer.phone}" />
+											</div>
+										</div>
+
+										<div class="text-end">
+											<button type="submit" class="btn btn-primary px-7 rounded-5">Save changes</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+</div>
+</section>
+</div>
+</div>
+
+<div th:replace="~{customer/fragments/footer :: footer}"></div>
+<div th:replace="~{customer/fragments/flash :: flash}"></div>
+</body>
+</html>

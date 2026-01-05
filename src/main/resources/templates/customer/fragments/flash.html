@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="flash">
+    <!-- Success Message -->
+    <div th:if="${successMessage}" th:remove="tag">
+        <script th:inline="javascript">
+            $(function () {
+                Swal.fire({
+                    icon: 'success',
+                    title: [[${successMessage}]],
+                    
+                    showConfirmButton: true,
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#28a745',
+                    timer: 5000,
+                    timerProgressBar: true
+                });
+            });
+        </script>
+    </div>
+
+    <!-- Error Message -->
+    <div th:if="${errorMessage}" th:remove="tag">
+        <script th:inline="javascript">
+            $(function () {
+                Swal.fire({
+                    icon: 'error',
+                    title: [[${errorMessage}]],
+                   
+                    showConfirmButton: true,
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#dc3545'
+                });
+            });
+        </script>
+    </div>
+
+    <script>
+        // Global confirmation function for delete and update actions
+        function confirmAction(action, url) {
+            let title, text, icon, confirmButtonText, confirmButtonColor;
+
+            if (action === 'delete') {
+                title = 'Delete Confirmation';
+                text = 'Are you sure you want to delete?';
+                icon = 'warning';
+                confirmButtonText = 'Yes, delete it!';
+                confirmButtonColor = '#dc3545'; // Bootstrap danger color
+            } else if (action === 'update') {
+                title = 'Update Confirmation';
+                text = 'Are you sure you want to update?';
+                icon = 'question';
+                confirmButtonText = 'Yes, update it!';
+                confirmButtonColor = '#ffc107'; // Bootstrap warning color
+            } else {
+                title = 'Confirmation';
+                text = 'Are you sure you want to proceed?';
+                icon = 'question';
+                confirmButtonText = 'Yes, proceed!';
+                confirmButtonColor = '#0d6efd'; // Bootstrap primary color
+            }
+
+            Swal.fire({
+                title: title,
+                text: text,
+                icon: icon,
+                showCancelButton: true,
+                confirmButtonColor: confirmButtonColor,
+                cancelButtonColor: '#6c757d', // Bootstrap secondary color
+                confirmButtonText: confirmButtonText,
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = url;
+                }
+            });
+
+            return false;
+        }
+    </script>
+
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="admin/fragments/head :: head"></head>
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+	<!-- Preloader -->
+	<div th:replace="admin/fragments/preloader :: preloader"></div>
+
+	<!-- Navbar -->
+	<nav class="main-header navbar navbar-expand navbar-white navbar-light">
+		<!-- Left navbar links -->
+		<ul class="navbar-nav">
+			<li class="nav-item">
+				<a class="nav-link" data-widget="pushmenu" href="#" role="button">
+					<i class="fas fa-bars"></i>
+				</a>
+			</li>
+			<li class="nav-item d-none d-sm-inline-block">
+				<a th:href="@{/admin/dashboard}" class="nav-link">Home</a>
+			</li>
+		</ul>
+	</nav>
+	<!-- /.navbar -->
+
+	<div th:replace="admin/fragments/sidebar :: sidebar"></div>
+
+	<!-- Content Wrapper. Contains page content -->
+	<div class="content-wrapper">
+		<!-- Content Header (Page header) -->
+		<div class="content-header">
+			<div class="container-fluid">
+				<div class="row mb-2">
+					<div class="col-sm-6">
+						<h1 class="m-0">View Employee</h1>
+					</div>
+					<!-- /.col -->
+					<div class="col-sm-6">
+						<ol class="breadcrumb float-sm-right">
+							<li class="breadcrumb-item">
+								<a th:href="@{/admin/dashboard}">Home</a>
+							</li>
+							<li class="breadcrumb-item">
+								<a th:href="@{/admin/employee}">List Employee</a>
+							</li>
+							<li class="breadcrumb-item active">View Employee</li>
+						</ol>
+					</div>
+					<!-- /.col -->
+				</div>
+				<!-- /.row -->
+			</div>
+			<!-- /.container-fluid -->
+		</div>
+		<!-- /.content-header -->
+
+		<!-- Main content -->
+		<section class="content">
+			<div class="container-fluid">
+				<div class="row">
+					<!-- left column -->
+					<div class="col-md-6">
+						<div class="card" style="border-radius: 10px;">
+							<div class="card-header">
+								<h3 class="card-title">Employee Details</h3>
+								<div class="card-tools">
+									<a th:href="@{/admin/employee/edit/{id}(id=${selectedEmployee.id})}" 
+									   class="btn btn-sm btn-primary"
+									   style="border-radius: 20px;">
+										<i class="fas fa-edit"></i> Edit
+									</a>
+								</div>
+							</div>
+							<!-- /.card-header -->
+							<div class="card-body">
+
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label font-weight-bold">Full name</label>
+								<div class="col-sm-8">
+									<input type="text" class="form-control" style="border-radius: 30px;" th:value="${selectedEmployee.name}" readonly>
+								</div>
+							</div>
+
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label font-weight-bold">Email</label>
+								<div class="col-sm-8">
+									<input type="text" class="form-control" style="border-radius: 30px;" th:value="${selectedEmployee.email}" readonly>
+								</div>
+							</div>
+
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label font-weight-bold">Phone Number</label>
+								<div class="col-sm-8">
+									<input type="text" class="form-control" style="border-radius: 30px;" th:value="${selectedEmployee.phone}" readonly>
+								</div>
+							</div>
+
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label font-weight-bold">Role</label>
+								<div class="col-sm-8">
+									<input type="text" class="form-control" style="border-radius: 30px;" th:value="${selectedEmployee.role}" readonly>
+								</div>
+							</div>
+
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label font-weight-bold">Manager</label>
+								<div class="col-sm-8">
+									<input type="text" class="form-control" style="border-radius: 30px;" 
+									       th:value="${selectedEmployee.manager != null ? selectedEmployee.manager.name : 'None'}" 
+									       readonly>
+								</div>
+							</div>
+
+								<div class="form-group row">
+									<label class="col-sm-4 col-form-label font-weight-bold">Profile Image</label>
+									<div class="col-sm-8">
+										<img th:src="${selectedEmployee.image != null && !selectedEmployee.image.isEmpty() ?
+                                                      selectedEmployee.image : 
+                                                      (selectedEmployee.role == 'Admin' ? 
+                                                       '/admin/dist/img/man.png' : 
+                                                       '/admin/dist/img/officer.png')}"
+											 alt="Profile Image"
+											 class="img-thumbnail"
+											 style="max-width: 200px; border-radius: 10px;">
+									</div>
+								</div>
+
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label font-weight-bold">Created At</label>
+								<div class="col-sm-8">
+									<input type="text" class="form-control" style="border-radius: 30px;" th:value="${#temporals.format(selectedEmployee.createdAt, 'dd/MM/yyyy, hh:mm:ss a')}" readonly>
+								</div>
+							</div>
+
+							<div class="form-group row">
+								<label class="col-sm-4 col-form-label font-weight-bold">Updated At</label>
+								<div class="col-sm-8">
+									<input type="text" class="form-control" style="border-radius: 30px;" th:value="${#temporals.format(selectedEmployee.updatedAt, 'dd/MM/yyyy, hh:mm:ss a')}" readonly>
+								</div>
+							</div>
+
+							</div>
+							<!-- /.card-body -->
+							<div class="card-footer">
+								<a th:href="@{/admin/employee}" class="btn btn-secondary" style="border-radius: 30px;">
+									<i class="fas fa-arrow-left"></i> Back
+								</a>
+								<a th:href="@{/admin/employee/edit/{id}(id=${selectedEmployee.id})}" 
+								   class="btn btn-primary float-right" 
+								   style="border-radius: 30px;">
+									<i class="fas fa-edit"></i> Edit Employee
+								</a>
+							</div>
+							<!-- /.card-footer -->
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- /.content -->
+	</div>
+
+	<div th:replace="admin/fragments/footer :: footer"></div>
+	<div th:replace="admin/fragments/flash :: flash"></div>
+
+</div>
+<!-- ./wrapper -->
+
+</body>
+</html>
+

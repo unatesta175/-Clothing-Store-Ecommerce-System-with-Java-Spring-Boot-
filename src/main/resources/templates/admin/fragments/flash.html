@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+
+<div th:fragment="flash">
+    <!-- Success Message -->
+    <div th:if="${successMessage}" th:remove="tag">
+        <script th:inline="javascript">
+            $(function () {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: [[${successMessage}]],
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            });
+        </script>
+    </div>
+
+    <!-- Error Message -->
+    <div th:if="${errorMessage}" th:remove="tag">
+        <script th:inline="javascript">
+            $(function () {
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'error',
+                    title: [[${errorMessage}]],
+                    showConfirmButton: false,
+                    timer: 8000
+                });
+            });
+        </script>
+    </div>
+
+
+</div>
+</body>
+</html>

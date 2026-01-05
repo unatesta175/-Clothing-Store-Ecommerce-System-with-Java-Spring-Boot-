@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Expose Printing | Login</title>
+	<!-- Replace JSP include with Thymeleaf fragment -->
+	<div th:replace="~{customer/fragments/head :: head}"></div>
+
+
+	<style>
+		.btn-outline-dark {
+			color: #31374a !important;
+			background-color: #fff !important;
+			border-color: #31374a !important;
+		}
+
+		.btn-outline-dark:hover {
+			background-color: #31374a !important;
+			color: #fff !important;
+			border-color: #31374a !important;
+		}
+	</style>
+
+</head>
+<body>
+<!-- Replace JSP include with Thymeleaf fragment -->
+<div th:replace="~{customer/fragments/navbar :: navbar}"></div>
+
+<div class="container-fluid">
+	<!--/.bg-holder-->
+	<div class="row flex-center position-relative min-vh-100 g-0 py-5">
+		<div class="col-11 col-sm-10 col-xl-8">
+			<div class="card cardshadow border border-translucent auth-card rounded-5">
+				<div class="card-body pe-md-0">
+					<div class="row align-items-center gx-0 gy-7">
+						<div class="rounded-4 col-auto bg-body-highlight dark__bg-gray-1100 rounded-3 position-relative overflow-hidden auth-title-box">
+							<div class="bg-holder" th:style="'background-image: url(' + @{/assets/img/bg/bg1000.png} + ');'"></div>
+							<!--/.bg-holder-->
+
+							<div class="position-relative mb-6 d-none d-md-block text-center mt-md-15">
+								<img class="auth-title-box-img d-dark-none"
+									 th:src="@{/images/hero1.png}"
+									 style="width: 350px; height: auto; max-width: 100%;" alt="" />
+							</div>
+							<div class="position-relative px-4 px-lg-7 pt-7 pb-7 pb-sm-5 text-center text-md-start pb-lg-7 pb-md-7">
+								<h3 class="mb-3 text-secondary-lighter fs-7">Welcome to
+									Web-Based Ordering System for Expose Printing</h3>
+								<p class="text-body-tertiary"></p>
+								<ul class="list-unstyled mb-0 w-max-content w-md-auto">
+									<li class="d-flex align-items-center"><span
+											class="uil uil-check-circle text-success me-2"></span><span
+											class="text-secondary-light fw-semibold">Comfortable</span></li>
+									<li class="d-flex align-items-center"><span
+											class="uil uil-check-circle text-success me-2"></span><span
+											class="text-secondary-light fw-semibold">Fancy</span></li>
+									<li class="d-flex align-items-center"><span
+											class="uil uil-check-circle text-success me-2"></span><span
+											class="text-secondary-light fw-semibold">High Quality</span></li>
+								</ul>
+							</div>
+						</div>
+
+
+
+						<div class="col mx-auto">
+							<div class="auth-form-box">
+								<div class="text-center mb-3">
+									<a class="d-flex flex-center text-decoration-none mb-4"
+									   th:href="@{/}">
+										<div class="d-flex align-items-center fw-bolder fs-3 d-inline-block">
+											<img th:src="@{/images/logo-expose.png}" alt="expose logo" width="58" />
+										</div>
+									</a>
+									<h3 class="text-body-highlight">Login</h3>
+									<p class="text-body-tertiary">Get access to your account</p>
+								</div>
+								<form th:action="@{/login}" method="post">
+									<input name="action" value="login" hidden>
+
+									<div class="mb-3 text-start">
+										<label class="form-label text-capitalize fs-9" for="email">Email address</label>
+										<div class="form-icon-container">
+											<input name="email" class="form-control form-icon-input" id="email"
+												   type="email" placeholder="name@example.com" />
+											<span class="fas fa-user text-body fs-9 form-icon"></span>
+										</div>
+									</div>
+									<div class="mb-5 text-start">
+										<label class="form-label text-capitalize fs-9" for="password">Password</label>
+										<div class="form-icon-container">
+											<input name="password" class="form-control form-icon-input" id="password"
+												   type="password" placeholder="Password" />
+											<span class="fas fa-key text-body fs-9 form-icon"></span>
+										</div>
+									</div>
+									<!--<div class="row flex-between-center mb-7">
+										<div class="col-auto">
+											<div class="form-check mb-0">
+												<input class="form-check-input" id="basic-checkbox"
+													   name="rememberMe" type="checkbox" checked="checked" />
+												<label class="form-check-label mb-0" for="basic-checkbox">Remember me</label>
+											</div>
+										</div>
+										<div class="col-auto">
+											<a class="fs-9 fw-semibold" th:href="@{/forgot-password}">Forgot Password?</a>
+										</div>
+									</div>-->
+									<button type="submit" class="rounded-5 btn btn-primary w-100 mb-1">Login</button>
+									<div class="text-center">
+										<span class="fs-9 fw-bold mb-1"> Don't have an account? </span>
+										<a th:href="@{/register}" type="button" class="rounded-5 btn btn-secondary w-100 mb-3 text-white">Sign up now</a>
+										<a th:href="@{/register/auth}" type="button"  class="rounded-5 btn btn-outline-dark w-100 mb-3"  >Sign up with microservice</a>
+
+									</div>
+									<div class="text-center">
+										<span class="fs-9 fw-bold"><a th:href="@{/admin/login}">Go to Admin UI</a></span>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<br>
+<br>
+<br>
+<br>
+
+<!-- Replace JSP includes with Thymeleaf fragments -->
+<div th:replace="~{customer/fragments/footer :: footer}"></div>
+<div th:replace="~{customer/fragments/flash :: flash}"></div>
+</body>
+</html>

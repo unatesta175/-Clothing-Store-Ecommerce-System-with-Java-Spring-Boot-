@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<th:block th:replace="~{customer/fragments/head :: head}"></th:block>
+	<meta charset="UTF-8">
+	<title>Expose Printing | Order History</title>
+</head>
+<body>
+<div th:replace="~{customer/fragments/navbar :: navbar}"></div>
+
+<!-- ============================================-->
+<!-- <section> begin ============================-->
+<section class="pt-5 pb-9">
+	<div class="container-small cart">
+		<nav class="mb-2" aria-label="breadcrumb">
+			<ol class="breadcrumb mb-0">
+				<li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Order History</li>
+			</ol>
+		</nav>
+		<h2 class="mb-6">Order History</h2>
+		<div class="row g-5">
+			<div class="col-12 col-lg-12">
+				<div class="card">
+					<div class="card-body">
+						<div id="cartTable"
+							 data-list='{"valueNames":["order","status","payment","date","total"],"page":6,"pagination":true}'>
+							<div class="table-responsive scrollbar mx-n1 px-1">
+								<table class="table fs-9 mb-0 border-top border-translucent">
+									<thead>
+									<tr>
+										<th class="sort white-space-nowrap align-middle pe-3 ps-0"
+											scope="col" data-sort="order"
+											style="width: 12%; min-width: 120px">ORDER</th>
+										<th class="sort align-middle pe-3" scope="col"
+											data-sort="status" style="width: 13%; min-width: 140px">STATUS</th>
+										<th class="sort align-middle pe-3" scope="col"
+											data-sort="status" style="width: 13%; min-width: 140px">PAYMENT</th>
+										<th class="sort align-middle pe-0 text-end" scope="col"
+											data-sort="date" style="width: 14%; min-width: 140px">ORDER DATE</th>
+										<th class="sort align-middle pe-0 text-end" scope="col"
+											data-sort="delivered" style="width: 14%; min-width: 140px">DELIVERED</th>
+										<th class="sort align-middle text-end" scope="col"
+											data-sort="total" style="width: 12%; min-width: 120px">TOTAL</th>
+										<th class="align-middle pe-0 text-end" scope="col"
+											style="width: 12%;"></th>
+									</tr>
+									</thead>
+
+									<tbody class="list" id="cart-table-body">
+									<tr th:if="${not #lists.isEmpty(orders)}" th:each="order : ${orders}"
+										class="hover-actions-trigger btn-reveal-trigger position-static">
+										<td class="order align-middle white-space-nowrap py-2 ps-0">
+											#<span th:text="${order.id}"></span>
+										</td>
+										<td class="status align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2">
+                                            <span th:if="${order.status == 'Unpaid'}"
+												  class="badge badge-phoenix fs-10 badge-phoenix-warning">
+                                                <span class="badge-label" th:text="${order.status}"></span>
+                                                <span class="ms-1" data-feather="alert-circle"
+													  style="height: 12.8px; width: 12.8px;"></span>
+                                            </span>
+                                            <span th:if="${order.status == 'Cancelled'}"
+												  class="badge badge-phoenix fs-10 badge-phoenix-danger">
+                                                <span class="badge-label" th:text="${order.status}"></span>
+                                                <span class="ms-1" data-feather="x-circle"
+													  style="height: 12.8px; width: 12.8px;"></span>
+                                            </span>
+											<span th:if="${order.status == 'Delivered'}"
+												  class="badge badge-phoenix fs-10 badge-phoenix-success">
+                                                <span class="badge-label" th:text="${order.status}"></span>
+                                                <span class="ms-1" data-feather="check-circle"
+													  style="height: 12.8px; width: 12.8px;"></span>
+                                            </span>
+											<span th:if="${order.status == 'Processing'}"
+												  class="badge badge-phoenix fs-10 badge-phoenix-info">
+                                                <span class="badge-label" th:text="${order.status}"></span>
+                                                <span class="ms-1" data-feather="check"
+													  style="height: 12.8px; width: 12.8px;"></span>
+                                            </span>
+                                            <!-- Fallback for NULL, empty, or unexpected status -->
+											<span th:if="${order.status == null || order.status == '' || (order.status != 'Unpaid' && order.status != 'Cancelled' && order.status != 'Delivered' && order.status != 'Processing')}"
+												  class="badge badge-phoenix fs-10 badge-phoenix-secondary">
+                                                <span class="badge-label">Unknown</span>
+                                                <span class="ms-1" data-feather="help-circle"
+													  style="height: 12.8px; width: 12.8px;"></span>
+                                            </span>
+										</td>
+										<td class="payment align-middle white-space-nowrap text-start fw-bold text-body-tertiary py-2">
+    <span th:if="${order.payment != null and order.payment.status == 'Unpaid'}"
+		  class="badge badge-phoenix fs-10 badge-phoenix-danger">
+	<span class="badge-label" th:text="${order.payment.status}"></span>
+	<span class="ms-1" data-feather="x-circle" style="height: 12.8px; width: 12.8px;"></span>
+</span>
+
+    <span th:if="${order.payment != null and order.payment.status == 'Pending'}"
+		  class="badge badge-phoenix fs-10 badge-phoenix-warning">
+	<span class="badge-label" th:text="${order.payment.status}"></span>
+	<span class="ms-1" data-feather="alert-circle" style="height: 12.8px; width: 12.8px;"></span>
+</span>
+
+											<span th:if="${order.payment != null and order.payment.status == 'Completed'}"
+												  class="badge badge-phoenix fs-10 badge-phoenix-success">
+        <span class="badge-label" th:text="${order.payment.status}"></span>
+        <span class="ms-1" data-feather="check"
+			  style="height: 12.8px; width: 12.8px;"></span>
+    </span>
+
+											<span th:if="${order.payment == null}"
+												  class="badge badge-phoenix fs-10 badge-phoenix-secondary">
+        <span class="badge-label" th:text="'No Payment'"></span>
+        <span class="ms-1" data-feather="minus-circle"
+			  style="height: 12.8px; width: 12.8px;"></span>
+    </span>
+    
+    <!-- Fallback for NULL, empty, or unexpected payment status -->
+											<span th:if="${order.payment != null && (order.payment.status == null || order.payment.status == '' || (order.payment.status != 'Unpaid' && order.payment.status != 'Pending' && order.payment.status != 'Completed'))}"
+												  class="badge badge-phoenix fs-10 badge-phoenix-secondary">
+        <span class="badge-label">Unknown</span>
+        <span class="ms-1" data-feather="help-circle"
+			  style="height: 12.8px; width: 12.8px;"></span>
+    </span>
+										</td>
+										<td class="total align-middle text-body-tertiary text-end py-2"
+											th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy')}"></td>
+										<td class="delivered align-middle text-body-tertiary text-end py-2">
+											<span th:if="${order.deliveredAt != null}" 
+												  th:text="${#temporals.format(order.deliveredAt, 'dd/MM/yyyy')}"></span>
+											<span th:unless="${order.deliveredAt != null}" class="text-muted">-</span>
+										</td>
+										<td class="date align-middle fw-semibold text-end py-2 text-body-highlight">
+											RM<span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 2)}"></span>
+										</td>
+										<td class="align-middle text-end white-space-nowrap pe-0 action py-2">
+											<a class="btn btn-sm btn-secondary text-white rounded-5" 
+											   th:href="@{/order/view/{id}(id=${order.id})}">
+												<i class="fas fa-eye me-1"></i> View
+											</a>
+										</td>
+
+										
+									</tr>
+									<tr th:if="${#lists.isEmpty(orders)}">
+										<td colspan="9" class="text-center py-5">
+											<div class="d-flex flex-column align-items-center justify-content-center">
+												<i class="fas fa-shopping-bag fa-3x text-muted mb-3"></i>
+												<h5 class="text-muted mb-2">No Orders Found</h5>
+												<p class="text-muted mb-0">There are currently no orders to display.</p>
+											</div>
+										</td>
+									</tr>
+									</tbody>
+								</table>
+							</div>
+							<div class="row align-items-center justify-content-between py-2 pe-0 fs-9">
+								<div class="col-auto d-flex">
+									<p class="mb-0 d-none d-sm-block me-3 fw-semibold text-body"
+									   data-list-info="data-list-info"></p>
+									<a class="fw-semibold" href="#!" data-list-view="*">View
+										all<span class="fas fa-angle-right ms-1"
+												 data-fa-transform="down-1"></span>
+									</a><a class="fw-semibold d-none" href="#!" data-list-view="less">View
+									Less<span class="fas fa-angle-right ms-1"
+											  data-fa-transform="down-1"></span>
+								</a>
+								</div>
+								<div class="col-auto d-flex">
+									<button class="page-link" data-list-pagination="prev">
+										<span class="fas fa-chevron-left"></span>
+									</button>
+									<ul class="mb-0 pagination"></ul>
+									<button class="page-link pe-0" data-list-pagination="next">
+										<span class="fas fa-chevron-right"></span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end of .container-->
+</section>
+<!-- <section> close ============================-->
+<!-- ============================================-->
+
+<div th:replace="~{customer/fragments/footer :: footer}"></div>
+<div th:replace="~{customer/fragments/flash :: flash}"></div>
+<script>
+	// Script content
+</script>
+</body>
+</html>

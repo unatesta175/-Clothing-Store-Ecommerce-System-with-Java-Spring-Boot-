@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <div th:replace="~{customer/fragments/head :: head}"></div>
+  <meta charset="UTF-8">
+  <title>Expose Printing | Checkout</title>
+</head>
+<body>
+<div th:replace="~{customer/fragments/navbar :: navbar}"></div>
+
+<!-- ============================================-->
+<!-- <section> begin ============================-->
+<section class="pt-5 pb-9">
+  <div class="container-small">
+    <nav class="mb-2" aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+        <li class="breadcrumb-item"><a th:href="@{/cart}">Cart</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+      </ol>
+    </nav>
+    <h2 class="mb-5">Checkout</h2>
+    <div class="row justify-content-between">
+      <div class="col-lg-7 col-xl-7">
+
+        <div class="d-flex align-items-end">
+          <h3 class="mb-0 me-3">Order Details</h3>
+          <a th:href="@{/profile}" class="btn btn-link p-0" type="button">Edit</a>
+        </div>
+        <table class="table table-borderless mt-4">
+          <tbody>
+          <tr>
+            <td class="py-2 ps-0">
+              <div class="d-flex">
+                <span class="fs-3 me-2" data-feather="user" style="height: 16px; width: 16px;"></span>
+                <h5 class="lh-sm me-4">Name</h5>
+              </div>
+            </td>
+            <td class="py-2 fw-bold lh-sm">:</td>
+            <td class="py-2 px-3">
+              <h5 class="lh-sm fw-normal text-body-secondary" th:text="${session.customer.name}"></h5>
+            </td>
+          </tr>
+          <tr>
+            <td class="py-2 ps-0">
+              <div class="d-flex">
+                <span class="fs-3 me-2" data-feather="home" style="height: 16px; width: 16px;"></span>
+                <h5 class="lh-sm me-4">Address</h5>
+              </div>
+            </td>
+            <td class="py-2 fw-bold lh-sm">:</td>
+            <td class="py-2 px-3">
+              <h5 class="lh-lg fw-normal text-body-secondary" th:text="${session.customer.address}"></h5>
+            </td>
+          </tr>
+          <tr>
+            <td class="py-2 ps-0">
+              <div class="d-flex">
+                <span class="fs-3 me-2" data-feather="phone" style="height: 16px; width: 16px;"></span>
+                <h5 class="lh-sm me-4">Phone</h5>
+              </div>
+            </td>
+            <td class="py-2 fw-bold lh-sm">:</td>
+            <td class="py-2 px-3">
+              <h5 class="lh-sm fw-normal text-body-secondary" th:text="${session.customer.phone}"></h5>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+
+        <hr class="my-6">
+        <form th:action="@{/order}" method="post">
+          <div class="row g-2 mb-5 mb-lg-0">
+            <input name="action" value="placeOrder" hidden>
+            <div class="col-md-8 col-lg-9 d-grid">
+              <button class="rounded-5 btn btn-primary" type="submit">
+                Pay RM <span th:text="${#numbers.formatDecimal(subTotalPrice, 1, 2)}"></span>
+              </button>
+            </div>
+            <div class="col-md-4 col-lg-3 d-grid">
+              <a th:href="@{/cart}" class="rounded-5 btn btn-phoenix-secondary text-nowrap">
+                Cancel Checkout and Exit
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-5 col-xl-4">
+        <div class="card mt-3 mt-lg-0">
+          <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between">
+              <h3 class="mb-0">Summary</h3>
+              <a th:href="@{/cart}" class="btn btn-link pe-0" type="button">Edit cart</a>
+            </div>
+            <div class="border-dashed border-bottom border-translucent mt-4">
+              <div class="ms-n2">
+                <div class="row align-items-center mb-5 g-3" th:each="item : ${cartItems}">
+                  <div class="col-8 col-md-7 col-lg-7">
+                    <div class="d-flex align-items-center">
+                      <img class="me-2 ms-1" th:src="${item.product.image}" width="40" alt="" />
+                      <h6 class="fw-semibold text-body-highlight lh-base" th:text="${item.product.name}"></h6>
+                    </div>
+                  </div>
+                  <div class="col-2 col-md-3 col-lg-2">
+                    <h6 class="fs-10 mb-0" th:text="${item.quantity} + 'x'"></h6>
+                  </div>
+                  <div class="col-2 ps-0 col-lg-3">
+                    <h5 class="mb-0 fw-semibold lh-base">
+                      RM <span th:text="${#numbers.formatDecimal(item.product.price, 1, 2)}"></span>
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="border-dashed border-bottom border-translucent mt-4">
+              <div class="d-flex justify-content-between mb-2">
+                <h5 class="text-body fw-semibold">Subtotal</h5>
+                <h5 class="text-body fw-semibold">
+                  RM <span th:text="${#numbers.formatDecimal(subTotalPrice, 1, 2)}"></span>
+                </h5>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between border-dashed-y pt-3">
+              <h4 class="mb-0">Total :</h4>
+              <h4 class="mb-0">
+                RM <span th:text="${#numbers.formatDecimal(subTotalPrice, 1, 2)}"></span>
+              </h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end of .container-->
+</section>
+<!-- <section> close ============================-->
+<!-- ============================================-->
+
+<div th:replace="~{customer/fragments/footer :: footer}"></div>
+</body>
+</html>
