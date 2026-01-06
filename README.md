@@ -1,47 +1,103 @@
-# Java Getting Started (Maven)
+# 👕 Expose Printing - Jersey E-Commerce System
 
-A barebones Java app, which can easily be deployed to Heroku.
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.1-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-005F0F?style=for-the-badge&logo=thymeleaf&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-This application supports the tutorials for both the [Cedar and Fir generations](https://devcenter.heroku.com/articles/generations) of the Heroku platform. You can check them out here:
+**Expose Printing** is a professional-grade full-stack e-commerce platform dedicated to jersey customization and retail. Built with Spring Boot and PostgreSQL, it provides a robust system for managing products, customers, and orders with integrated payment and cloud storage solutions.
 
-- [Getting Started on Heroku with Java](https://devcenter.heroku.com/articles/getting-started-with-java)
-- [Getting Started on Heroku Fir with Java (Maven)](https://devcenter.heroku.com/articles/getting-started-with-java-maven-fir)
+---
 
-## Deploying to Heroku
+## 🚀 Key Features
 
-Using resources for this example app counts towards your usage. [Delete your app](https://devcenter.heroku.com/articles/heroku-cli-commands#heroku-apps-destroy) and [database](https://devcenter.heroku.com/articles/heroku-postgresql#removing-the-add-on) as soon as you are done experimenting to control costs.
+### 👤 Customer Experience
+*   **Secure Authentication**: Role-based login and registration system using Bcrypt encryption.
+*   **Product Discovery**: Browse jerseys by category (Topwear/Bottomwear) with AJAX-powered interactions.
+*   **Seamless Shopping**: Integrated shopping cart and checkout workflow.
+*   **Payment Integration**: Secure transactions via **ToyyibPay** payment gateway.
+*   **Order Tracking**: Real-time order status updates and historical tracking for customers.
 
-### Deploy on Heroku [Cedar](https://devcenter.heroku.com/articles/generations#cedar)
+### 🛠️ Admin & Staff Management
+*   **Business Dashboard**: Visualized analytics for sales performance and inventory status.
+*   **Inventory Control**: Full CRUD management for products with **ImgBB API** for cloud image hosting.
+*   **Fulfillment Workflow**: Centralized order management to process and update shipping statuses.
+*   **Employee Records**: Management system for staff roles and access permissions.
 
-By default, apps use Eco dynos if you are subscribed to Eco. Otherwise, it defaults to Basic dynos. The Eco dynos plan is shared across all Eco dynos in your account and is recommended if you plan on deploying many small apps to Heroku. Learn more about our low-cost plans [here](https://blog.heroku.com/new-low-cost-plans).
+---
 
-Eligible students can apply for platform credits through our new [Heroku for GitHub Students program](https://blog.heroku.com/github-student-developer-program).
+## 🛠️ Tech Stack & Dependencies
+
+### Backend (Java/Spring Boot)
+*   **Java 17 & Spring Boot 3.4.1**: Core application framework.
+*   **Spring Security**: Used for crypto-based password hashing (Bcrypt).
+*   **Spring Data JPA (Hibernate)**: ORM for database management.
+*   **PostgreSQL**: Primary relational database (hosted on AWS RDS).
+*   **Spring Boot Validation**: For robust server-side data validation.
+*   **Lombok**: To reduce boilerplate code (Getters, Setters, etc.).
+*   **JScience**: For advanced scientific and engineering calculations.
+*   **Spring Boot DevTools**: For an optimized development experience.
+
+### Frontend
+*   **Thymeleaf**: Server-side template engine.
+*   **Bootstrap 5**: Responsive UI framework.
+*   **JavaScript (AJAX)**: For dynamic, asynchronous page updates.
+*   **Extensive UI Libraries**: Includes FontAwesome, ECharts, FullCalendar, Leaflet, Swiper, TinyMCE, Lodash, and more for a rich user experience.
+
+### External APIs & Services
+*   **ToyyibPay API**: Secure online payment processing.
+*   **ImgBB API**: Automated cloud storage for product images.
+*   **Maven**: Dependency management and build automation.
+
+---
+
+## 📂 Project Structure
 
 ```text
-$ git clone https://github.com/heroku/java-getting-started
-$ cd java-getting-started
-$ heroku create
-$ git push heroku main
-$ heroku open
+src/main/java/com/heroku/java/
+├── config/             # Security, JPA, and Web Configurations
+├── controller/         # REST and Web Controllers
+├── model/              # JPA Entities & Domain Logic
+├── repository/         # Data Access Layer
+└── dto/                # Data Transfer Objects
 ```
 
-### Deploy on Heroku [Fir](https://devcenter.heroku.com/articles/generations#fir)
+---
 
-By default, apps on [Fir](https://devcenter.heroku.com/articles/generations#fir) use 1X-Classic dynos. To create an app on [Fir](https://devcenter.heroku.com/articles/generations#fir) you'll need to
-[create a private space](https://devcenter.heroku.com/articles/working-with-private-spaces#create-a-private-space)
-first.
+## 🔧 Setup & Installation
 
-```text
-$ git clone https://github.com/heroku/java-getting-started
-$ cd java-getting-started
-$ heroku create --space <space-name>
-$ git push heroku main
-$ heroku ps:wait
-$ heroku open
-```
+1.  **Clone the Repository**:
+    ```bash
+    git clone https://github.com/unatesta175/polar-basin-05164.git
+    cd polar-basin-05164
+    ```
 
-## Documentation
+2.  **Database Setup**:
+    *   Configure your PostgreSQL instance.
+    *   Update `src/main/resources/application.properties` with your credentials.
 
-For more information about using Java on Heroku, see these Dev Center articles:
+3.  **Launch the Application**:
+    ```bash
+    ./mvnw spring-boot:run
+    ```
 
-- [Java on Heroku](https://devcenter.heroku.com/categories/java)
+4.  **Access the Platform**:
+    Open [http://localhost:5001](http://localhost:5001) in your browser.
+
+---
+
+## 👨‍💻 Developed By
+
+**Muhammad Ilyas Bin Amran**  
+*Full-Stack Developer | Information Systems Engineering Student*
+
+📧 **Email**: [muhammadilyasamran@gmail.com](mailto:muhammadilyasamran@gmail.com)  
+🐙 **GitHub**: [@unatesta175](https://github.com/unatesta175)  
+🔗 **LinkedIn**: [muhammad-ilyas-bin-amran-3a9a2a298](https://www.linkedin.com/in/muhammad-ilyas-bin-amran-3a9a2a298)
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
