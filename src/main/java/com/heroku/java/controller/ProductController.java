@@ -126,7 +126,7 @@ public class ProductController {
             @RequestParam(value = "size", required = false) String size,
             @RequestParam(value = "price", required = false, defaultValue = "0") double price,
             @RequestParam(value = "description", required = false) String description,
-            @RequestParam(value = "stock", required = false, defaultValue = "0") int stock,
+            @RequestParam(value = "stock", required = false) int stock,
             @RequestParam(value = "collarType", required = false) String collarType,
             @RequestParam(value = "fitType", required = false) String fitType,
             @RequestParam(value = "image", required = false) MultipartFile imageFile,
@@ -151,7 +151,8 @@ public class ProductController {
                     category == null || category.isEmpty() ||
                     size == null || size.isEmpty() ||
                     price <= 0 ||
-                    stock < 0 ||
+                    stock < 0 || 
+                    description == null || description.isEmpty() ||
                     imageFile == null || imageFile.isEmpty() ||
                     ("Topwear".equals(type) && (collarType == null || collarType.isEmpty())) ||
                     ("Bottomwear".equals(type) && (fitType == null || fitType.isEmpty()))) {
