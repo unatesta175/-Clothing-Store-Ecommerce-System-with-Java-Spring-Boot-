@@ -11,6 +11,7 @@ import com.heroku.java.repository.ProductRepository;
 import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -44,6 +45,12 @@ public class ProductController {
     private final ProductRepository productRepository;
     private static final String UPLOAD_DIR = "src/main/resources/static/uploads/products/";
     private static final boolean USE_IMGBB = true; // Set to true if you want to use ImgBB
+
+    @Value("${imgbb.api.key}")
+    private String imgbbApiKey;
+
+    @Value("${imgbb.api.url}")
+    private String imgbbApiUrl;
 
 
 
@@ -424,15 +431,7 @@ public class ProductController {
 
     private String uploadImageToImgBB(MultipartFile imageFile, Long productId) {
         try {
-            // ImgBB API key and URL
-            String apiKey = "c98a4966f36b4e68e191da3291236b30";
-            String apiUrl = "https://api.imgbb.com/1/upload";
-
-            // Create a temporary file from the MultipartFile
-            File tempFile = File.createTempFile("upload_", "_temp");
-            imageFile.transferTo(tempFile);
-
-            // Prepare the multipart request
+            // Prepared multipart request
             HttpClient httpClient = HttpClient.newBuilder().build();
 
             // Build the multipart body
@@ -445,7 +444,7 @@ public class ProductController {
             // Add API key parameter
             writer.append("--").append(boundary).append("\r\n");
             writer.append("Content-Disposition: form-data; name=\"key\"").append("\r\n\r\n");
-            writer.append(apiKey).append("\r\n");
+            writer.append(imgbbApiKey).append("\r\n");
 
             // Add image file
             writer.append("--").append(boundary).append("\r\n");
@@ -454,7 +453,9 @@ public class ProductController {
             writer.append("Content-Type: ").append(imageFile.getContentType()).append("\r\n\r\n");
             writer.flush();
 
-            // Write the file data
+            // Create temporary file and write file data
+            File tempFile = File.createTempFile("upload_", "_temp");
+            imageFile.transferTo(tempFile);
             Files.copy(tempFile.toPath(), baos);
             writer.append("\r\n");
 
@@ -464,7 +465,7 @@ public class ProductController {
 
             // Create the request
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(apiUrl))
+                    .uri(URI.create(imgbbApiUrl))
                     .header("Content-Type", "multipart/form-data; boundary=" + boundary)
                     .POST(HttpRequest.BodyPublishers.ofByteArray(baos.toByteArray()))
                     .build();

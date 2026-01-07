@@ -1,6 +1,7 @@
 package com.heroku.java.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,9 +18,10 @@ public class MicroserviceController {
 
     @Autowired
     private RestTemplate restTemplate;
-    private final String REGISTRATION_SERVICE_URL = "https://register-service-expose-446d4b69a897.herokuapp.com/api/register/auth";
-  /*  private final String REGISTRATION_SERVICE_URL = "http://localhost:5003/api/register/auth";*/
-    public
+
+    @Value("${registration.service.url}")
+    private String registrationServiceUrl;
+
     @GetMapping("/register/auth")
      String showRegistrationForm(Model model) {
         model.addAttribute("customer", new CustomerRegistrationDto());
@@ -41,7 +43,7 @@ public class MicroserviceController {
 
             // Use exchange method instead of postForObject
             ResponseEntity<Object> responseEntity = restTemplate.exchange(
-                    REGISTRATION_SERVICE_URL,
+                    registrationServiceUrl,
                     HttpMethod.POST,
                     requestEntity,
                     Object.class

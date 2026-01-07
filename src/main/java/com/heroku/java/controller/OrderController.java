@@ -150,9 +150,9 @@ public class OrderController {
             toyyibPayData.put("billPayorInfo", "1");
             toyyibPayData.put("billAmount", String.valueOf(amountInCents));
             toyyibPayData.put("billReturnUrl",
-                    "https://vast-everglades-29087-d7876e9a353e.herokuapp.com/payment/success");
+                    "https://polar-basin-05164-be2891c94bad.herokuapp.com/payment/success");
             toyyibPayData.put("billCallbackUrl",
-                    "https://vast-everglades-29087-d7876e9a353e.herokuapp.com/payment/callback");
+                    "https://polar-basin-05164-be2891c94bad.herokuapp.com/payment/callback");
             /*
              * toyyibPayData.put("billReturnUrl", "http://localhost:5000/payment/success");
              * toyyibPayData.put("billCallbackUrl",
