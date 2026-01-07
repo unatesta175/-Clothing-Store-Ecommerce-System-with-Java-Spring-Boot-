@@ -3,7 +3,6 @@ package com.heroku.java.controller;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.heroku.java.model.Bottomwear;
-import com.heroku.java.model.Customer;
 import com.heroku.java.model.Product;
 import com.heroku.java.model.Topwear;
 import com.heroku.java.repository.ProductRepository;
@@ -12,9 +11,6 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
@@ -139,6 +135,15 @@ public class ProductController {
         try {
             // Handle product name
             String productName = (name != null && !name.equals("otherName")) ? name : otherName;
+
+            // Image size validation (Max 2MB)
+            if (imageFile != null && !imageFile.isEmpty()) {
+                long maxFileSize = 2 * 1024 * 1024; // 2MB in bytes
+                if (imageFile.getSize() > maxFileSize) {
+                    redirectAttributes.addFlashAttribute("errorMessage", "Image size must be less than 2MB.");
+                    return "redirect:/admin/products/create";
+                }
+            }
 
             // Validate all required fields
             if (productName == null || productName.isEmpty() ||
@@ -315,6 +320,13 @@ public class ProductController {
 
             // Handle image
             if (!imageFile.isEmpty()) {
+                // Image size validation (Max 2MB)
+                long maxFileSize = 2 * 1024 * 1024; // 2MB in bytes
+                if (imageFile.getSize() > maxFileSize) {
+                    redirectAttributes.addFlashAttribute("errorMessage", "Image size must be less than 2MB.");
+                    return "redirect:/admin/products/edit/" + id;
+                }
+
                 // Delete old image if exists
                 if (existingProduct.hasImage()) {
                     deleteImage(existingProduct.getImage());
@@ -367,17 +379,6 @@ public class ProductController {
             redirectAttributes.addFlashAttribute("errorMessage", "Error deleting product: " + e.getMessage());
         }
         return "redirect:/admin/products";
-    }
-
-    // Helper method to upload image - using the storeImage method
-    private String uploadImage(MultipartFile file) throws IOException {
-        if (file.isEmpty()) {
-            return null;
-        }
-
-        // Use a random ID for new products that don't have an ID yet
-        Long tempId = UUID.randomUUID().getMostSignificantBits() & Long.MAX_VALUE;
-        return storeImage(file, tempId, USE_IMGBB);
     }
 
     // Helper method to delete image
