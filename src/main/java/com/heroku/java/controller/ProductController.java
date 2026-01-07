@@ -126,7 +126,7 @@ public class ProductController {
             @RequestParam(value = "size", required = false) String size,
             @RequestParam(value = "price", required = false, defaultValue = "0") double price,
             @RequestParam(value = "description", required = false) String description,
-            @RequestParam(value = "stock", required = false) int stock,
+            @RequestParam(value = "stock", required = false) Integer stock,
             @RequestParam(value = "collarType", required = false) String collarType,
             @RequestParam(value = "fitType", required = false) String fitType,
             @RequestParam(value = "image", required = false) MultipartFile imageFile,
