@@ -121,6 +121,7 @@ public class ProductController {
     }
 
     @PostMapping("/admin/products/create")
+    @Transactional
     public String createProduct(
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "otherName", required = false) String otherName,
@@ -192,6 +193,8 @@ public class ProductController {
 
             redirectAttributes.addFlashAttribute("successMessage", "Product created successfully!");
             return "redirect:/admin/products";
+
+
 
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("errorMessage", "Error creating product: " + e.getMessage());
