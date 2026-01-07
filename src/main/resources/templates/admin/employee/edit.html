@@ -100,7 +100,7 @@
 										<label for="role" class="col-sm-4 col-form-label">Role</label>
 										<div class="col-sm-8">
 											<select class="form-control" name="role" id="role" style="border-radius: 30px;">
-												<option value="" disabled>Choose role</option>
+												<option value="" >Choose role</option>
 												<option th:selected="${selectedEmployee.role}" th:value="${selectedEmployee.role}"
 														th:text="${selectedEmployee.role}"></option>
 												<option value="Admin">Admin</option>
@@ -113,7 +113,7 @@
 										<label for="admin_id" class="col-sm-4 col-form-label">Manager</label>
 										<div class="col-sm-8">
 											<select class="form-control" name="admin_id" id="admin_id" style="border-radius: 30px;">
-												<option value="" disabled>Choose manager for this employee</option>
+												<option value="" >Choose manager for this employee</option>
 
 												<option th:if="${selectedEmployee.manager != null}"
 														th:selected="true"

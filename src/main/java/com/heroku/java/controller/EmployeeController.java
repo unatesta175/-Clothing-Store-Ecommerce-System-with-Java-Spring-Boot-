@@ -483,7 +483,8 @@ public class EmployeeController {
 
             // Validate required fields
             if (name == null || email == null || phone == null || role == null ||
-                    name.isEmpty() || email.isEmpty() || phone.isEmpty() || role.isEmpty()) {
+                    name.isEmpty() || email.isEmpty() || phone.isEmpty() || role.isEmpty() ||
+                    managerId == null) {
                 redirectAttributes.addFlashAttribute("errorMessage", "All fields are required");
                 return "redirect:/admin/employee/edit/" + id;
             }
