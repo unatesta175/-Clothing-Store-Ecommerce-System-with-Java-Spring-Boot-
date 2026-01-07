@@ -151,7 +151,7 @@ public class ProductController {
                     category == null || category.isEmpty() ||
                     size == null || size.isEmpty() ||
                     price <= 0 ||
-                    stock < 0 || 
+                    stock == null || stock < 0 || 
                     description == null || description.isEmpty() ||
                     imageFile == null || imageFile.isEmpty() ||
                     ("Topwear".equals(type) && (collarType == null || collarType.isEmpty())) ||
