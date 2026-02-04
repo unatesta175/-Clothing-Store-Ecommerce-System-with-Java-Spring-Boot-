@@ -10,6 +10,72 @@
 
 ---
 
+## 📖 Development Journey
+
+### The Challenge: Semester 4 Academic Project
+
+This platform originated as a comprehensive academic project during Semester 4 of my Information Systems Engineering degree. What started as a team assignment evolved into a technical showcase that challenged conventional expectations and demonstrated the power of early planning and dedicated execution.
+
+### Multi-Subject Integration
+
+The project was uniquely designed to fulfill requirements across four critical subjects simultaneously:
+
+- **CSC584 (Enterprise Programming)**: Backend architecture and business logic implementation
+- **ICT502 (Database Engineering)**: Database design, optimization, and CRUD operations
+- **ICT551 (Human Computer Interaction)**: Frontend design principles and user experience
+- **ISP551 (System Design & Implementation)**: Complete system architecture and SDLC practices
+
+### Team Composition & Role Distribution
+
+While officially a four-member team project, the technical implementation was undertaken entirely by a single developer, showcasing end-to-end full-stack capabilities:
+
+- **Muhammad Ilyas Bin Amran**: Solo Developer (Frontend, Backend, Database), System Analyst, System Designer
+- **Khairul Amirin Bin Ahmad Shafri**: Lead Technical Writer, System Analyst, System Designer
+- **Izzul Syahmi & Mashitah Balqis**: Documentation Support
+
+### Development Timeline
+
+#### Phase 1: Early Start (February - March, Semester Break)
+Began development during the semester 3 break, establishing the foundation:
+- Complete authentication system (login, registration, password management)
+- Customer and admin portal interfaces
+- Profile management functionality
+
+#### Phase 2: Core Development (March - June, 4 Months)
+Systematic implementation following the Software Development Life Cycle:
+- Full-featured e-commerce functionality
+- Administrative dashboard with analytics
+- Order processing and inventory management
+- Payment gateway integration
+
+**Original Implementation**: [Java Servlets + JSP + JDBC + Oracle](https://github.com/unatesta175/Clothing-Store-Ecommerce-with-Java-Servlets-JSP-JDBC)
+
+#### Phase 3: Framework Modernization (June - July, 1 Month)
+To demonstrate adaptability and modern development practices, the entire system was reconstructed using contemporary frameworks:
+- Migrated from Jakarta EE to **Spring Boot**
+- Database transition from Oracle to **PostgreSQL**
+- Leveraged Spring Data JPA and Hibernate for rapid schema generation
+- Achieved deployment-ready status in just 30 days
+
+**Modernized Version**: [Spring Boot + PostgreSQL + JPA](https://github.com/unatesta175/Clothing-Store-Ecommerce-System-with-Java-Spring-Boot-)
+
+#### Phase 4: Microservices Architecture (July)
+Extended the project with a dedicated registration microservice at the instructor's request, demonstrating understanding of distributed systems architecture.
+
+**Microservice Implementation**: [Customer Registration Microservice](https://github.com/unatesta175/Register-Microservice-For-Clothing-Store-Ecommerce-System-with-Java-Spring-Boot-)
+
+### Achievement Highlights
+
+- **Deployment Success**: Out of 96 students across 3 groups, only 2 groups successfully deployed both main application and microservices to production hosting services
+- **Early Completion**: Finished by Week 12, allowing focused preparation for final assessments
+- **Academic Excellence**: Achieved Dean's List with GPA 3.78 (6 A grades, 1 A-, 1 B-)
+- **Multiple Implementations**: Delivered 3 distinct codebases (Jakarta EE, Spring Boot, Microservice) within 6 months
+
+### Key Takeaway
+
+This project challenged the prevailing narrative that Semester 4 would be the most difficult term. Through early preparation, disciplined execution, and comprehensive understanding of the full development stack, it became a demonstration that ambitious technical goals are achievable even under academic pressure. The experience reinforced that starting early and maintaining consistent progress transforms seemingly impossible challenges into manageable milestones.
+
+
 ## 🚀 Key Features
 
 ### 👤 Customer Experience
