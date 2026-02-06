@@ -10,8 +10,6 @@
 
 ---
 
-
-
 ### Architecture Overview
 
 | Component | Platform | Technology | Purpose |
@@ -21,7 +19,6 @@
 | **Database** | AWS RDS | PostgreSQL | Shared data storage |
 | **Payment API** | ToyyibPay | REST API | Payment processing |
 | **Image Storage** | ImgBB | REST API | Product image hosting |
-
 
 
 ## 🚀 Key Features
